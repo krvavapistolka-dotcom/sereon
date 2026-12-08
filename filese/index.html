@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sereon</title>
+<style>
+:root{--bg:#0b1016;--panel:#121b25;--panel2:#18242f;--line:#25384a;--tx:#dbe7ef;--mut:#8aa3b5;--ac:#3ddcc0;--ac2:#7aa8ff;--warn:#ff7a7a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;min-height:100vh}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:10px 18px;background:rgba(11,16,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ac);font-size:18px}
+#pageName{flex:1;color:var(--mut);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pageName b{color:var(--tx);font-weight:600}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--tx);padding:8px 14px;border-radius:8px;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{border-color:var(--ac)}
+button.primary,.btn.primary{background:var(--ac);color:#04201a;border-color:var(--ac);font-weight:600}
+button.danger{color:var(--warn)}
+#menuWrap{position:relative}
+#menu{display:none;position:absolute;right:0;top:46px;min-width:230px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+#menu.open{display:block}
+#menu a{display:block;padding:9px 12px;border-radius:7px;color:var(--tx);text-decoration:none}
+#menu a:hover,#menu a.on{background:var(--panel2);color:var(--ac)}
+#menu hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+main{flex:1;display:grid;grid-template-columns:minmax(0,2fr) minmax(320px,1fr);gap:18px;padding:18px;max-width:1500px;width:100%;margin:0 auto}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+section.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px 30px}
+#view h1{margin:0 0 4px;font-size:30px;color:var(--ac)}
+#view .tag{color:var(--mut);margin:0 0 20px}
+#view h2{margin:26px 0 6px;font-size:20px;color:var(--ac2)}
+#view p{margin:10px 0}
+#view ul{padding-left:22px}
+#view li{margin:4px 0}
+#view strong{color:var(--ac)}
+aside.card{padding:0;overflow:hidden;display:flex;flex-direction:column;align-self:start;position:sticky;top:76px}
+@media(max-width:900px){aside.card{position:static}}
+aside h3{margin:0;padding:14px 18px 0;font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.tabs{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tabs button{flex:1}
+.tabs button.on{background:var(--ac);color:#04201a;border-color:var(--ac);font-weight:600}
+.tabbody{padding:14px 16px}
+.tabbody iframe{width:100%;height:480px;border:0;border-radius:8px;background:#1e2530}
+.note{color:var(--mut);font-size:14px;margin:10px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+footer{padding:16px 18px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line);display:flex;justify-content:center;gap:14px;align-items:center;flex-wrap:wrap}
+footer button{font-size:13px;padding:5px 10px}
+
+#view strong,#view b{color:var(--ac)}
+#view a{color:var(--ac2)}
+.ed [contenteditable]{outline:1px dashed rgba(61,220,192,.45);outline-offset:4px;border-radius:4px;min-height:1.2em}
+.ed [contenteditable]:focus{outline:2px solid var(--ac)}
+.tb{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tb button{padding:6px 11px;min-width:36px}
+.sep{width:1px;height:24px;background:var(--line);margin:0 4px}
+.hint{display:none;color:var(--mut);font-size:13px;margin:0 0 14px;padding:8px 12px;border:1px dashed var(--line);border-radius:8px}
+.ed .hint{display:block}
+/* editor */
+label{display:block;margin:12px 0 4px;color:var(--mut);font-size:14px}
+input[type=text],input[type=password],textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}
+textarea{min-height:360px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.5}
+.adminbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--panel);border-top:2px solid var(--ac);padding:8px 16px;gap:8px;flex-direction:column;max-height:40vh;overflow-y:auto}
+.adminbar.on{display:flex}
+.adminbar span{flex:1;color:var(--ac);font-weight:600}
+dialog{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:14px;padding:24px;max-width:480px;width:92%}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+#toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--ac);padding:10px 18px;border-radius:10px;display:none;z-index:50}
+
+.sec{position:relative;margin:14px 0;padding:2px 0}
+.secbar{display:none;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 6px;font-size:13px}
+.ed .secbar{display:flex}
+.secbar button{padding:3px 9px;font-size:13px}
+.badge{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;border:1px solid var(--ac);color:var(--ac)}
+.badge.off{border-color:var(--warn);color:var(--warn)}
+.sec.hid{opacity:.6;border-left:3px solid var(--warn);padding-left:12px}
+.sbody{min-height:1.5em}
+.pst{font-size:12px;color:var(--mut)}
+.pst.warn{color:#ffc46b}
+.arow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%}
+#menu a .lk{color:var(--warn);font-size:12px;margin-left:6px}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo" id="siteTitle">Sereon</span>
+  <div id="pageName"></div>
+  <div id="menuWrap">
+    <button id="menuBtn" aria-haspopup="true" aria-expanded="false">☰ Menu</button>
+    <nav id="menu"></nav>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="view"></section>
+  <aside class="card">
+    <h3>Komunita</h3>
+    <div class="tabs">
+      <button id="tabDiscord" class="on">Discord</button>
+      <button id="tabGithub">GitHub nápady</button>
+    </div>
+    <div class="tabbody" id="comm"></div>
+  </aside>
+</main>
+
+<footer>
+  <span>Sereon · fanúšikovský svet</span>
+  <button id="adminBtn">Správca</button>
+</footer>
+
+<div class="adminbar" id="adminbar">
+  <div class="arow">
+    <span style="color:var(--ac);font-weight:600">Režim správcu</span>
+    <span class="pst" id="privStatus"></span>
+    <span class="pst" id="srcStatus"></span>
+    <div class="sep"></div>
+    <div class="tb" id="tb">
+      <button data-c="bold" title="Tučné"><b>B</b></button>
+      <button data-c="italic" title="Kurzíva"><i>I</i></button>
+      <button data-c="h2" title="Nadpis">Nadpis</button>
+      <button data-c="p" title="Bežný odsek">Odsek</button>
+      <button data-c="ul" title="Odrážky">• Zoznam</button>
+      <button data-c="link" title="Odkaz">Odkaz</button>
+      <button data-c="undo" title="Späť">↶</button>
+      <button data-c="redo" title="Znova">↷</button>
+    </div>
+  </div>
+  <div class="arow">
+    <button id="togPage">Podstránka: …</button>
+    <button id="addPage">+ Nová podstránka</button>
+    <button id="up" title="Presunúť stránku vyššie v menu">↑</button>
+    <button id="down" title="Presunúť stránku nižšie v menu">↓</button>
+    <button class="danger" id="delPage">Zmazať podstránku</button>
+    <div class="sep"></div>
+    <button id="discard">Zahodiť neuložené</button>
+    <button id="reset">Obnoviť pôvodný obsah</button>
+    <button id="imp">Nahrať ďalšie podstránky zo zálohy</button>
+    <input type="file" id="impFile" accept=".json,application/json" hidden>
+    <button id="dl">Stiahnuť zálohu</button>
+    <button class="primary" id="publish">Uložiť a publikovať</button>
+    <button id="logout">Odhlásiť</button>
+  </div>
+</div>
+
+<dialog id="login">
+  <h3 style="margin-top:0">Prihlásenie správcu</h3>
+  <p class="note">Prihlásenie ide cez GitHub. Vlož osobný prístupový token (fine-grained, pre repozitár <b>sereon</b> a ak ho máš, aj <b>sereon-private</b>, oprávnenie <i>Contents: Read and write</i>). Token sa ukladá len v tejto karte prehliadača a po jej zatvorení zmizne. Zapíše sa len ak patrí vlastníkovi repozitára.</p>
+  <label for="tok">GitHub token</label>
+  <input type="password" id="tok" autocomplete="off" placeholder="github_pat_...">
+  <div class="row"><button class="primary" id="loginOk">Prihlásiť</button><button id="loginCancel">Zrušiť</button></div>
+  <p class="note" id="loginMsg"></p>
+</dialog>
+
+<dialog id="result">
+  <h3 id="rTitle" style="margin-top:0"></h3>
+  <div id="rBody" class="note" style="white-space:pre-wrap;color:var(--tx)"></div>
+  <div class="row"><button class="primary" id="rOk">Rozumiem</button></div>
+</dialog>
+<div id="toast"></div>
+<script>
+const CFG={owner:'krvavapistolka-dotcom',repo:'sereon',file:'content.json',
+  privRepo:'sereon-private',privFile:'draft.json',
+  discordId:'1578444769367957504',
+  discordUrl:'https://discord.com/channels/1578444769367957504/1578444770299084860',
+  ideasRepo:'https://github.com/krvavapistolka-dotcom/fanpage-for-sereon-'};
+const DEFAULT={
+  "siteTitle": "Sereon",
+  "tagline": "Dva základné pojmy sveta: orgorit a yo",
+  "pages": [
+    {
+      "id": "orgorit",
+      "title": "Čo je orgorit",
+      "pub": true,
+      "html": "<p>Orgorit je hlavný element celého sveta Sereon. Je to exotický prvok, ktorý sa ťaží vo forme rudy. Z pohľadu chémie je to prvok ako každý iný, no s mimoriadnymi vlastnosťami.</p><h2>Základné vlastnosti</h2><ul><li>Je veľmi drahý a veľmi užitočný.</li><li>Neoxiduje a je pevný.</li><li>Je magnetický.</li><li>Má v sebe uloženú pulzujúcu energiu. Vďaka nej má elektrón v jeho obale dráhu v tvare trojuholníka a tento tvar je stabilný a nemení sa.</li><li>Dokáže viesť akúkoľvek energiu a premeniť ju na magnetickú silu, ktorou pôsobí aj na nemagnetické objekty.</li><li>Dokáže túto energiu premiestniť na iné miesto, než je on sám, a preniesť ju do iných objektov.</li></ul><h2>Pôvod</h2><p>Orgorit sa nikde inde v galaxii nenachádza, pretože pochádza z počiatkov celého vesmíru. Väčšina jeho atómov sa stabilizovala do podoby vodíka, z ktorého potom vznikali ďalšie prvky.</p><p>Kedysi dávno, v staroveku, ho našiel človek, ktorého pohlavie nie je známe. Pôsobením svetla zreagoval orgorit s kremíkom a uhlíkom a vznikla štruktúra z miliónov primitívnych tranzistorov, teda superpočítač. Práve z neho vznikla simulácia, z ktorej sa stal svet Sereon.</p><h2>Orgorit v živých bytostiach</h2><p>V ľudskom alebo inom inteligentnom tele pôsobí podobne ako midichloriány v Star Wars. Rozdiel je v tom, že vyžaduje veľa sústredenia. Práve vďaka nemu môže vzniknúť sila <strong>yo</strong>. Orgorit obsahuje aj symbiotická <strong>múdra huba</strong>, ktorá s jeho pomocou zvyšuje schopnosti yo.</p><h2>Využitie</h2><ul><li>elektronické zariadenia</li><li>používanie sily yo</li><li>ťažba a stavba: obrovské zásoby orgoritu má napríklad planéta Konor</li><li>luxus: používa sa aj na veľmi drahé domy a rôzne okázalé veci</li></ul>"
+    },
+    {
+      "id": "yo",
+      "title": "Čo je yo",
+      "pub": true,
+      "html": "<p>Yo je ľudská schopnosť manipulovať s objektmi na diaľku alebo prenášať energiu na diaľku. V určitej forme dokáže pomôcť aj telepatii. Je to tajomná sila sveta Sereon.</p><h2>Ako funguje</h2><p>Yo stojí na orgorite, ktorý je prítomný v tele človeka alebo inej inteligentnej bytosti. Orgorit vie viesť energiu a pôsobiť magnetickou silou aj na nemagnetické objekty, a preto sa cez neho dá ovplyvňovať vzdialený objekt alebo prenášať energia. Používanie yo vyžaduje veľa sústredenia.</p><h2>Čo yo dokáže</h2><ul><li>manipulovať s objektmi na diaľku</li><li>prenášať energiu na diaľku</li><li>v určitej forme pomáhať telepatii</li></ul><h2>Yo citlivosť</h2><p>Každý človek vníma yo inak. V svete Sereon sa meria <strong>yo citlivosť</strong> a <strong>yo vnemy</strong>. Skúšajú ich napríklad politickí predstavitelia, keď posudzujú mladého dediča významného rodu spolu s jeho povahou, názormi a intuíciou.</p><h2>Múdra huba</h2><p>Múdra huba je symbiont, ktorý schopnosti yo zvyšuje. Jej mycélium sa dostane priamo do nervovej sústavy a pomáha neurónom spracovať sústredenosť na manipulované objekty. Vďaka nej sa dajú naučiť aj zložitejšie využitia yo a človek sa stane plnohodnotným <strong>yo užívateľom</strong>.</p><h2>Yo v rodinách</h2><p>Schopnosť sa často dedí v rodoch a v rodine sa odovzdávajú aj pomôcky, napríklad <strong>yo palica</strong>, ktorá sa v rodine Džerafeja Muna traduje po generácie.</p>"
+    }
+  ]
+};
+const PRISTINE=JSON.stringify(DEFAULT);
+let data=JSON.parse(PRISTINE), pubSource='vstavaná kópia (content.json sa nenašiel)', token=null, admin=false, dirty=false, privOK=false;
+try{token=sessionStorage.getItem('sereon_token')}catch(e){}
+
+const $=s=>document.querySelector(s);
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+function mdToHtml(text){
+  let out='',list=false;
+  for(const raw of text.split('\n')){
+    const l=raw.trimEnd();
+    if(l.startsWith('- ')){ if(!list){out+='<ul>';list=true} out+='<li>'+inl(l.slice(2))+'</li>'; continue }
+    if(list){out+='</ul>';list=false}
+    if(!l.trim()) continue;
+    out+= l.startsWith('## ')?'<h2>'+inl(l.slice(3))+'</h2>':'<p>'+inl(l)+'</p>';
+  }
+  return out+(list?'</ul>':'');
+}
+const OK=new Set(['P','H2','H3','UL','OL','LI','STRONG','B','EM','I','BR','A']);
+function clean(html){
+  const t=document.createElement('template'); t.innerHTML=html||'';
+  (function walk(n){[...n.childNodes].forEach(c=>{
+    if(c.nodeType===1){ walk(c);
+      if(c.tagName==='DIV'){ const p=document.createElement('p'); while(c.firstChild)p.appendChild(c.firstChild); c.replaceWith(p) }
+      else if(!OK.has(c.tagName)) c.replaceWith(...c.childNodes);
+      else [...c.attributes].forEach(a=>{ if(!(c.tagName==='A'&&a.name==='href'&&/^https?:/i.test(a.value))) c.removeAttribute(a.name) });
+    } else if(c.nodeType!==3) c.remove();
+  })})(t.content);
+  return t.innerHTML;
+}
+function normalize(d){
+  d.pages=d.pages||[];
+  d.pages.forEach(p=>{
+    if(p.sections){ // starší formát po častiach: spojiť; ak bola niektorá časť skrytá, stránka zostane skrytá
+      if(p.sections.some(s=>s.pub===false)) p.pub=false;
+      p.html=p.sections.map(s=>s.html).join('');
+      delete p.sections;
+    }
+    if(p.html==null) p.html=mdToHtml(p.text||'');
+    delete p.text;
+    if(p.pub==null) p.pub=true;
+    if(!p.id) p.id=uid();
+  });
+  return d;
+}
+function report(title,text){ $('#rTitle').textContent=title; $('#rBody').textContent=text; const d=$('#result'); try{d.showModal()}catch(e){alert(title+'\n\n'+text)} }
+function explain(e){ const m=(e&&e.message)||String(e);
+  if(e instanceof TypeError||/Failed to fetch|NetworkError|Load failed/i.test(m)) return 'Stránka sa nevie spojiť s GitHubom. Otvor ju na svojej adrese https://krvavapistolka-dotcom.github.io/sereon/ (nie v náhľade v chate ani z priečinka v počítači) a skontroluj pripojenie.';
+  return m }
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',5000)}
+
+/* what the current viewer may see */
+const pageVisible=p=>!!p.pub;
+const vis=()=>admin?data.pages:data.pages.filter(pageVisible);
+const curId=()=>decodeURIComponent(location.hash.replace(/^#\/?/,''));
+const curPage=()=>{const v=vis(); return v.find(p=>p.id===curId())||v[0]||null};
+function publicData(){
+  return {siteTitle:data.siteTitle,tagline:data.tagline,
+    pages:data.pages.filter(pageVisible).map(p=>({id:p.id,title:p.title,pub:true,html:clean(p.html)}))};
+}
+
+/* drawing */
+function drawMenu(){
+  const cp=curPage(), v=vis();
+  $('#menu').innerHTML=v.length?v.map(p=>`<a href="#/${encodeURIComponent(p.id)}" class="${cp&&p.id===cp.id?'on':''}">${esc(p.title)}${admin&&!pageVisible(p)?'<span class="lk">🔒 skryté</span>':''}</a>`).join(''):'<a>Zatiaľ nič</a>';
+  $('#pageName').innerHTML=cp?'<b>'+esc(cp.title)+'</b>':'';
+  if(document.activeElement!==$('#siteTitle')) $('#siteTitle').textContent=data.siteTitle||'Sereon';
+  document.title=data.siteTitle||'Sereon';
+}
+function updatePageBtn(){
+  const p=curPage(); const b=$('#togPage'); if(!b) return;
+  b.textContent=p?('Podstránka: '+(p.pub?'viditeľná (skryť)':'skrytá (zverejniť)')):'Podstránka: –';
+}
+function drawView(){
+  const p=curPage(), v=$('#view');
+  if(!p){ v.innerHTML='<h1>Sereon</h1><p>Zatiaľ tu nie je zverejnený žiadny obsah.</p>'; drawMenu(); updatePageBtn(); applyEdit(); return }
+  const first=p===vis()[0];
+  v.innerHTML=(admin?`<p class="hint">Režim úprav: klikni do nadpisu alebo textu a píš. </p><div class="row" style="margin:0 0 16px"><span class="badge ${p.pub?'':'off'}">${p.pub?'Verejná podstránka':'Skrytá podstránka'}</span><button id="togPage2">${p.pub?'Skryť pred návštevníkmi':'Zverejniť pre návštevníkov'}</button></div>`:'')
+   +`<h1 id="vTitle"></h1>${first?'<p class="tag" id="vTag"></p>':''}<div id="vBody">${clean(p.html)}</div>`;
+  $('#vTitle').textContent=p.title;
+  if(first) $('#vTag').textContent=data.tagline||'';
+  drawMenu(); updatePageBtn(); applyEdit();
+  window.scrollTo(0,0);
+}
+function applyEdit(){
+  document.body.classList.toggle('ed',admin);
+  const set=(el,on)=>{ if(el){ if(on) el.setAttribute('contenteditable','true'); else el.removeAttribute('contenteditable') } };
+  set($('#vTitle'),admin); set($('#vTag'),admin); set($('#vBody'),admin); set($('#siteTitle'),admin);
+}
+
+/* working copy: survives an accidental refresh */
+let wt; function markDirty(){ dirty=true; clearTimeout(wt); wt=setTimeout(()=>{try{localStorage.setItem('sereon_work',JSON.stringify(data))}catch(e){}},400) }
+
+document.addEventListener('input',e=>{
+  if(!admin) return; const t=e.target, p=curPage(); if(!p) return;
+  if(t.id==='vTitle'){ p.title=t.textContent.trim()||'Bez názvu'; drawMenu(); markDirty() }
+  else if(t.id==='vTag'){ data.tagline=t.textContent; markDirty() }
+  else if(t.id==='siteTitle'){ data.siteTitle=t.textContent.trim()||'Sereon'; document.title=data.siteTitle; markDirty() }
+  else if(t.id==='vBody'){ p.html=clean(t.innerHTML); markDirty() }
+});
+document.addEventListener('keydown',e=>{ if(admin&&e.key==='Enter'&&['vTitle','vTag','siteTitle'].includes(e.target.id)) e.preventDefault() });
+document.addEventListener('paste',e=>{
+  if(!admin||!e.target.isContentEditable) return;
+  e.preventDefault(); document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'));
+});
+window.addEventListener('beforeunload',e=>{ if(admin&&dirty){e.preventDefault();e.returnValue=''} });
+
+/* toolbar */
+$('#tb').addEventListener('mousedown',e=>e.preventDefault());
+$('#tb').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const sel=getSelection(); const node=sel.rangeCount?sel.anchorNode:null;
+  const el=node&&(node.nodeType===1?node:node.parentElement); const body=el&&el.closest('#vBody');
+  if(!body){ toast('Najprv klikni do textu podstránky.'); return }
+  const c=b.dataset.c;
+  if(c==='bold') document.execCommand('bold');
+  else if(c==='italic') document.execCommand('italic');
+  else if(c==='h2') document.execCommand('formatBlock',false,'h2');
+  else if(c==='p') document.execCommand('formatBlock',false,'p');
+  else if(c==='ul') document.execCommand('insertUnorderedList');
+  else if(c==='undo') document.execCommand('undo');
+  else if(c==='redo') document.execCommand('redo');
+  else if(c==='link'){ const u=prompt('Adresa odkazu (https://...):','https://'); if(u&&/^https?:\/\//i.test(u)) document.execCommand('createLink',false,u) }
+  const p=curPage(); p.html=clean(body.innerHTML); markDirty();
+});
+
+/* community panel */
+function showComm(which){
+  $('#tabDiscord').classList.toggle('on',which==='d');
+  $('#tabGithub').classList.toggle('on',which==='g');
+  if(which==='d'){
+    $('#comm').innerHTML=`<iframe title="Discord server" src="https://discord.com/widget?id=${CFG.discordId}&theme=dark" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+    <p class="note">Živý prehľad Discord servera. Ak je prázdny, treba na serveri zapnúť <i>Server Settings → Widget</i>.</p>
+    <div class="row"><a class="btn primary" target="_blank" rel="noopener" href="${CFG.discordUrl}">Otvoriť Discord kanál</a></div>`;
+  }else{
+    $('#comm').innerHTML=`<p>Máš nápad na svet Sereon? Napíš ho ako námet do GitHub repozitára. Pridať ho môže ktokoľvek s GitHub účtom.</p>
+    <div class="row">
+      <a class="btn primary" target="_blank" rel="noopener" href="${CFG.ideasRepo}/issues/new">Pridať nápad</a>
+      <a class="btn" target="_blank" rel="noopener" href="${CFG.ideasRepo}/issues">Prezrieť nápady</a>
+      <a class="btn" target="_blank" rel="noopener" href="${CFG.ideasRepo}">Repozitár</a>
+    </div>
+    <p class="note">GitHub sa nedá vložiť priamo do stránky, preto sa otvára v novej karte.</p>`;
+  }
+}
+$('#tabDiscord').onclick=()=>showComm('d');
+$('#tabGithub').onclick=()=>showComm('g');
+
+/* menu */
+$('#menuBtn').onclick=e=>{e.stopPropagation();const o=$('#menu').classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',o)};
+document.addEventListener('click',e=>{if(!e.target.closest('#menuWrap'))$('#menu').classList.remove('open')});
+$('#menu').addEventListener('click',()=>$('#menu').classList.remove('open'));
+window.addEventListener('hashchange',drawView);
+
+/* GitHub helpers */
+const gh=(path,opt={})=>fetch('https://api.github.com'+path,{...opt,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+token,...(opt.headers||{})}});
+const b64enc=s=>btoa(unescape(encodeURIComponent(s)));
+const b64dec=s=>decodeURIComponent(escape(atob(s.replace(/\s/g,''))));
+async function verify(){
+  const u=await gh('/user'); if(!u.ok) throw new Error('Token nie je platný.');
+  if((await u.json()).login.toLowerCase()!==CFG.owner.toLowerCase()) throw new Error('Tento účet nie je vlastník stránky.');
+  const r=await gh(`/repos/${CFG.owner}/${CFG.repo}`); if(!r.ok) throw new Error('Token nemá prístup k repozitáru sereon.');
+  const rj=await r.json(); if(!rj.permissions||!rj.permissions.push) throw new Error('Token nemá právo zapisovať do repozitára sereon.');
+  privOK=false; let why='';
+  try{
+    const pr=await gh(`/repos/${CFG.owner}/${CFG.privRepo}`);
+    if(!pr.ok) why='repozitár '+CFG.privRepo+' neexistuje alebo ho token nevidí';
+    else { const pj=await pr.json(); if(!pj.private) why='repozitár '+CFG.privRepo+' nie je súkromný'; else if(!pj.permissions||!pj.permissions.push) why='token nemá právo zapisovať do '+CFG.privRepo; else privOK=true }
+  }catch(e){ why='nepodarilo sa overiť '+CFG.privRepo }
+  const ps=$('#privStatus');
+  ps.className='pst'+(privOK?'':' warn');
+  ps.textContent=privOK?'Skryté podstránky: súkromný repozitár '+CFG.privRepo+' ✓':'Skryté podstránky: len v tomto prehliadači ⚠ ('+why+')';
+}
+async function putFile(repo,path,obj,msg){
+  const url=`/repos/${CFG.owner}/${repo}/contents/${path}`;
+  for(let attempt=0;attempt<3;attempt++){
+    let sha; const cur=await gh(url); if(cur.ok) sha=(await cur.json()).sha; else if(cur.status!==404) throw new Error('Čítanie '+repo+'/'+path+' zlyhalo (HTTP '+cur.status+'). '+(cur.status===403||cur.status===404?'Token nemá prístup k repozitáru alebo oprávnenie Contents.':''))
+    const r=await gh(url,{method:'PUT',body:JSON.stringify({message:msg,content:b64enc(JSON.stringify(obj,null,2)+'\n'),...(sha?{sha}:{})})});
+    if(r.ok) return true;
+    if(r.status!==409&&r.status!==422){ const H={401:'Token je neplatný alebo vypršal.',403:'Token nemá povolenie Contents: Read and write pre tento repozitár.',404:'Repozitár nie je pre tento token dostupný. Pri vytváraní tokenu vyber tento repozitár a oprávnenie Contents: Read and write.'}; throw new Error('Zápis '+repo+'/'+path+' zlyhal (HTTP '+r.status+'). '+(H[r.status]||'')) }
+  }
+  throw new Error('Zápis '+path+' zlyhal (konflikt verzií)');
+}
+async function loadFull(){
+  let loaded=false;
+  if(privOK){
+    try{ const r=await gh(`/repos/${CFG.owner}/${CFG.privRepo}/contents/${CFG.privFile}`); if(r.ok){ const j=await r.json(); data=normalize(JSON.parse(b64dec(j.content))); loaded=true } }catch(e){}
+  }
+  if(!loaded){ try{ const s=localStorage.getItem('sereon_full'); if(s){ data=normalize(JSON.parse(s)); loaded=true } }catch(e){} }
+  try{ const w=localStorage.getItem('sereon_work'); if(w){ data=normalize(JSON.parse(w)); dirty=true; toast('Obnovené neuložené zmeny z minulej relácie.') } }catch(e){}
+}
+
+/* admin session */
+function setAdmin(on){
+  admin=on; $('#adminbar').classList.toggle('on',on); $('#adminBtn').style.display=on?'none':'';
+  drawView();
+  document.body.style.paddingBottom=on?($('#adminbar').offsetHeight+10)+'px':'';
+}
+$('#adminBtn').onclick=()=>{$('#loginMsg').textContent='';$('#login').showModal()};
+$('#loginCancel').onclick=()=>$('#login').close();
+async function enter(){ await verify(); await loadFull(); setAdmin(true); updateSrc() }
+$('#loginOk').onclick=async()=>{
+  token=$('#tok').value.trim(); $('#loginMsg').textContent='Overujem…';
+  try{ await enter(); try{sessionStorage.setItem('sereon_token',token)}catch(e){} $('#tok').value=''; $('#login').close(); toast('Prihlásený. Klikni do textu a píš.'); }
+  catch(e){ token=null; $('#loginMsg').textContent=explain(e) }
+};
+$('#logout').onclick=()=>{
+  if(dirty&&!confirm('Máš neuložené zmeny. Naozaj sa odhlásiť? (Zostanú v tomto prehliadači a obnovia sa pri ďalšom prihlásení.)')) return;
+  token=null; try{sessionStorage.removeItem('sereon_token')}catch(e){}
+  const keep=dirty; dirty=false; setAdmin(false); if(!keep) {}
+  loadPublic().then(drawView);
+};
+
+/* page / section operations */
+const togglePage=()=>{ const p=curPage(); if(!p) return; p.pub=!p.pub; markDirty(); const y=scrollY; drawView(); scrollTo(0,y) };
+$('#togPage').onclick=togglePage;
+$('#view').addEventListener('click',e=>{ if(admin&&e.target.id==='togPage2') togglePage() });
+$('#addPage').onclick=()=>{
+  const id='strana-'+uid(); data.pages.push({id,title:'Nová podstránka',pub:false,html:'<p>Sem napíš text.</p>'});
+  markDirty(); location.hash='#/'+id; drawView();
+  setTimeout(()=>{const t=$('#vTitle'); if(t){t.focus(); getSelection().selectAllChildren(t)}},50);
+};
+function move(d){ const p=curPage(); if(!p) return; const i=data.pages.indexOf(p), j=i+d; if(j<0||j>=data.pages.length) return;
+  [data.pages[i],data.pages[j]]=[data.pages[j],data.pages[i]]; markDirty(); drawMenu(); toast('Poradie v menu zmenené') }
+$('#up').onclick=()=>move(-1); $('#down').onclick=()=>move(1);
+$('#delPage').onclick=()=>{
+  const p=curPage(); if(!p) return;
+  if(data.pages.length<2) return toast('Musí zostať aspoň jedna stránka.');
+  if(!confirm('Naozaj zmazať stránku „'+p.title+'“?')) return;
+  data.pages.splice(data.pages.indexOf(p),1); markDirty(); location.hash='#/'+data.pages[0].id; drawView();
+};
+$('#discard').onclick=async()=>{
+  if(!confirm('Zahodiť všetky neuložené zmeny a načítať naposledy uloženú verziu?')) return;
+  try{localStorage.removeItem('sereon_work')}catch(e){}
+  dirty=false; await loadFull(); drawView(); toast('Neuložené zmeny zahodené.');
+};
+$('#reset').onclick=()=>{
+  if(!confirm('Nahradiť všetky podstránky pôvodným obsahom (Čo je orgorit, Čo je yo)? Tvoje súčasné úpravy sa prepíšu. Potom klikni Uložiť a publikovať.')) return;
+  data=normalize(JSON.parse(PRISTINE)); markDirty(); location.hash='#/'+data.pages[0].id; drawView(); toast('Pôvodný obsah je vrátený. Klikni Uložiť a publikovať.');
+};
+$('#imp').onclick=()=>$('#impFile').click();
+$('#impFile').onchange=e=>{
+  const f=e.target.files[0]; e.target.value=''; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    try{
+      const inc=normalize(JSON.parse(rd.result)); const have=new Set(data.pages.map(p=>p.id));
+      const add=inc.pages.filter(p=>!have.has(p.id));
+      if(!add.length) return report('Nič nové','Všetky podstránky zo zálohy už na stránke sú. Existujúce sa neprepisujú.');
+      if(!confirm('Pridať '+add.length+' podstránok zo zálohy? Existujúce sa neprepíšu. Pridané skryté zostanú skryté, kým ich nezverejníš.')) return;
+      add.forEach(p=>{ p.html=clean(p.html); data.pages.push(p) });
+      markDirty(); drawView(); toast('Pridané podstránky: '+add.length+'. Klikni Uložiť a publikovať.');
+    }catch(err){ report('Zálohu sa nepodarilo načítať','Súbor nie je platná záloha stránky (JSON).') }
+  };
+  rd.readAsText(f);
+};
+$('#dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='sereon-zaloha.json';a.click()};
+
+/* save and publish */
+let saving=false;
+$('#publish').onclick=async()=>{
+  if(saving) return; saving=true; const btn=$('#publish'); btn.disabled=true; btn.textContent='Ukladám…';
+  const lines=[];
+  try{
+    await verify();
+    try{localStorage.setItem('sereon_full',JSON.stringify(data))}catch(e){}
+    const pd=publicData();
+    await putFile(CFG.repo,CFG.file,pd,'Publikovaný obsah (režim správcu)');
+    // overenie: prečítať späť, čo je v repozitári
+    let n=pd.pages.length;
+    try{ const c=await gh(`/repos/${CFG.owner}/${CFG.repo}/contents/${CFG.file}`); if(c.ok){ n=JSON.parse(b64dec((await c.json()).content)).pages.length } }catch(e){}
+    lines.push('Verejná časť je uložená v repozitári '+CFG.repo+' (súbor '+CFG.file+'): '+n+' verejných podstránok'+(n?': '+pd.pages.map(p=>p.title).join(', '):'')+'.');
+    if(!n) lines.push('Pozor: žiadna podstránka nie je verejná, návštevníci uvidia prázdnu stránku.');
+    let title='Uložené a publikované';
+    if(privOK){
+      try{ await putFile(CFG.privRepo,CFG.privFile,data,'Pracovná verzia vrátane skrytých podstránok'); lines.push('Všetky podstránky vrátane skrytých sú uložené v súkromnom repozitári '+CFG.privRepo+'.') }
+      catch(e){ title='Uložené čiastočne'; lines.push('Skryté podstránky sa NEPODARILO uložiť na GitHub ('+explain(e)+'). Zostali v tomto prehliadači.') }
+    } else lines.push('Skryté podstránky sú uložené len v tomto prehliadači (súkromný repozitár nie je pripojený).');
+    lines.push('Verejná stránka sa obnoví za 1 až 2 minúty. Potom ju obnov cez Ctrl+F5.');
+    dirty=false; try{localStorage.removeItem('sereon_work')}catch(e){}
+    pubSource='GitHub content.json'; updateSrc();
+    report(title,lines.join('\n\n'));
+  }catch(e){ report('Uloženie zlyhalo',explain(e)+'\n\nTvoje zmeny nezmizli, zostávajú v tomto prehliadači.') }
+  finally{ saving=false; btn.disabled=false; btn.textContent='Uložiť a publikovať' }
+};
+
+function updateSrc(){ const s=$('#srcStatus'); if(s) s.textContent='Verejný obsah: '+pubSource+' · '+data.pages.filter(pageVisible).length+' verejných podstránok' }
+
+/* start */
+async function loadPublic(){
+  try{const r=await fetch(CFG.file+'?'+Date.now()); if(r.ok){ data=await r.json(); pubSource='GitHub content.json' } else { data=JSON.parse(PRISTINE); pubSource='vstavaná kópia (content.json sa nenašiel, HTTP '+r.status+')' }}catch(e){ data=JSON.parse(PRISTINE); pubSource='vstavaná kópia (content.json sa nepodarilo načítať)' }
+  normalize(data); updateSrc();
+}
+(async()=>{
+  try{document.execCommand('defaultParagraphSeparator',false,'p')}catch(e){}
+  normalize(data); await loadPublic(); showComm('d'); drawView();
+  if(token){ try{ await enter() }catch(e){ token=null } }
+})();
+</script>
+</body>
+</html>
