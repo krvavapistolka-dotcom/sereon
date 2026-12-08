@@ -132,7 +132,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
     <button class="danger" id="delPage">Zmazať podstránku</button>
     <div class="sep"></div>
     <button id="discard">Zahodiť neuložené</button>
-    <button id="reset">Obnoviť pôvodný obsah</button>
+    <button id="reset">Pridať chýbajúce témy</button>
     <button id="imp">Nahrať ďalšie podstránky zo zálohy</button>
     <input type="file" id="impFile" accept=".json,application/json" hidden>
     <button id="dl">Stiahnuť zálohu</button>
@@ -494,8 +494,12 @@ $('#discard').onclick=async()=>{
   dirty=false; await loadFull(); drawView(); toast('Neuložené zmeny zahodené.');
 };
 $('#reset').onclick=()=>{
-  if(!confirm('Nahradiť všetky podstránky pôvodným obsahom (Čo je orgorit, Čo je yo)? Tvoje súčasné úpravy sa prepíšu. Potom klikni Uložiť a publikovať.')) return;
-  data=normalize(JSON.parse(PRISTINE)); markDirty(); location.hash='#/'+data.pages[0].id; drawView(); toast('Pôvodný obsah je vrátený. Klikni Uložiť a publikovať.');
+  const have=new Set(data.pages.map(p=>p.id));
+  const add=JSON.parse(PRISTINE).pages.filter(p=>!have.has(p.id));
+  if(!add.length) return report('Nič nechýba','Všetky základné témy už na stránke sú. Existujúce podstránky sa nemenia.');
+  if(!confirm('Pridať chýbajúce témy ('+add.length+'):\n'+add.map(p=>'- '+p.title).join('\n')+'\n\nExistujúce podstránky sa nezmenia. Pridané budú verejné, skryješ si ich tlačidlom na podstránke.')) return;
+  normalize({pages:add}); add.forEach(p=>data.pages.push(p));
+  markDirty(); drawView(); toast('Pridané témy: '+add.length+'. Klikni Uložiť a publikovať.');
 };
 $('#imp').onclick=()=>$('#impFile').click();
 $('#impFile').onchange=e=>{
