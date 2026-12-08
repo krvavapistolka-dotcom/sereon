@@ -59,12 +59,25 @@ footer button{font-size:13px;padding:5px 10px}
 label{display:block;margin:12px 0 4px;color:var(--mut);font-size:14px}
 input[type=text],input[type=password],textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}
 textarea{min-height:360px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.5}
-.adminbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--panel);border-top:2px solid var(--ac);padding:10px 16px;gap:10px;align-items:center;flex-wrap:wrap}
+.adminbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--panel);border-top:2px solid var(--ac);padding:8px 16px;gap:8px;flex-direction:column;max-height:40vh;overflow-y:auto}
 .adminbar.on{display:flex}
 .adminbar span{flex:1;color:var(--ac);font-weight:600}
 dialog{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:14px;padding:24px;max-width:480px;width:92%}
 dialog::backdrop{background:rgba(0,0,0,.65)}
 #toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--ac);padding:10px 18px;border-radius:10px;display:none;z-index:50}
+
+.sec{position:relative;margin:14px 0;padding:2px 0}
+.secbar{display:none;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 6px;font-size:13px}
+.ed .secbar{display:flex}
+.secbar button{padding:3px 9px;font-size:13px}
+.badge{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;border:1px solid var(--ac);color:var(--ac)}
+.badge.off{border-color:var(--warn);color:var(--warn)}
+.sec.hid{opacity:.6;border-left:3px solid var(--warn);padding-left:12px}
+.sbody{min-height:1.5em}
+.pst{font-size:12px;color:var(--mut)}
+.pst.warn{color:#ffc46b}
+.arow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%}
+#menu a .lk{color:var(--warn);font-size:12px;margin-left:6px}
 </style>
 </head>
 <body>
@@ -79,7 +92,6 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 
 <main>
   <section class="card" id="view"></section>
-
   <aside class="card">
     <h3>Komunita</h3>
     <div class="tabs">
@@ -91,35 +103,43 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 </main>
 
 <footer>
-  <span id="foot">Sereon · fanúšikovský svet</span>
+  <span>Sereon · fanúšikovský svet</span>
   <button id="adminBtn">Správca</button>
 </footer>
 
 <div class="adminbar" id="adminbar">
-  <span>Režim správcu</span>
-  <div class="tb" id="tb">
-    <button data-c="bold" title="Tučné"><b>B</b></button>
-    <button data-c="italic" title="Kurzíva"><i>I</i></button>
-    <button data-c="h2" title="Nadpis">Nadpis</button>
-    <button data-c="p" title="Bežný odsek">Odsek</button>
-    <button data-c="ul" title="Odrážky">• Zoznam</button>
-    <button data-c="link" title="Odkaz">Odkaz</button>
-    <button data-c="undo" title="Späť">↶</button>
-    <button data-c="redo" title="Znova">↷</button>
+  <div class="arow">
+    <span style="color:var(--ac);font-weight:600">Režim správcu</span>
+    <span class="pst" id="privStatus"></span>
+    <div class="sep"></div>
+    <div class="tb" id="tb">
+      <button data-c="bold" title="Tučné"><b>B</b></button>
+      <button data-c="italic" title="Kurzíva"><i>I</i></button>
+      <button data-c="h2" title="Nadpis">Nadpis</button>
+      <button data-c="p" title="Bežný odsek">Odsek</button>
+      <button data-c="ul" title="Odrážky">• Zoznam</button>
+      <button data-c="link" title="Odkaz">Odkaz</button>
+      <button data-c="undo" title="Späť">↶</button>
+      <button data-c="redo" title="Znova">↷</button>
+    </div>
   </div>
-  <div class="sep"></div>
-  <button id="addPage">+ Nová stránka</button>
-  <button id="up" title="Presunúť vyššie v menu">↑</button>
-  <button id="down" title="Presunúť nižšie v menu">↓</button>
-  <button class="danger" id="delPage">Zmazať stránku</button>
-  <button id="dl">Stiahnuť zálohu</button>
-  <button class="primary" id="publish">Uložiť do GitHubu</button>
-  <button id="logout">Odhlásiť</button>
+  <div class="arow">
+    <button id="togPage">Podstránka: …</button>
+    <button id="addPage">+ Nová podstránka</button>
+    <button id="up" title="Presunúť stránku vyššie v menu">↑</button>
+    <button id="down" title="Presunúť stránku nižšie v menu">↓</button>
+    <button class="danger" id="delPage">Zmazať podstránku</button>
+    <div class="sep"></div>
+    <button id="discard">Zahodiť neuložené</button>
+    <button id="dl">Stiahnuť zálohu</button>
+    <button class="primary" id="publish">Uložiť a publikovať</button>
+    <button id="logout">Odhlásiť</button>
+  </div>
 </div>
 
 <dialog id="login">
   <h3 style="margin-top:0">Prihlásenie správcu</h3>
-  <p class="note">Prihlásenie ide cez GitHub. Vlož osobný prístupový token (fine-grained, len pre repozitár <b>sereon</b>, oprávnenie <i>Contents: Read and write</i>). Token sa nikam neukladá okrem tejto karty prehliadača a po zatvorení karty zmizne. Zapíše sa len ak patrí vlastníkovi repozitára.</p>
+  <p class="note">Prihlásenie ide cez GitHub. Vlož osobný prístupový token (fine-grained, pre repozitár <b>sereon</b> a ak ho máš, aj <b>sereon-private</b>, oprávnenie <i>Contents: Read and write</i>). Token sa ukladá len v tejto karte prehliadača a po jej zatvorení zmizne. Zapíše sa len ak patrí vlastníkovi repozitára.</p>
   <label for="tok">GitHub token</label>
   <input type="password" id="tok" autocomplete="off" placeholder="github_pat_...">
   <div class="row"><button class="primary" id="loginOk">Prihlásiť</button><button id="loginCancel">Zrušiť</button></div>
@@ -127,73 +147,36 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 </dialog>
 
 <div id="toast"></div>
-
 <script>
 const CFG={owner:'krvavapistolka-dotcom',repo:'sereon',file:'content.json',
+  privRepo:'sereon-private',privFile:'draft.json',
   discordId:'1578444769367957504',
   discordUrl:'https://discord.com/channels/1578444769367957504/1578444770299084860',
   ideasRepo:'https://github.com/krvavapistolka-dotcom/fanpage-for-sereon-'};
 const DEFAULT={
   "siteTitle": "Sereon",
-  "tagline": "Sci-fi svet v súlade technológie a prírody",
+  "tagline": "Dva základné pojmy sveta: orgorit a yo",
   "pages": [
     {
-      "id": "uvod",
-      "title": "Sereon ako svet",
-      "text": "Tento svet je v podstate simulácia bežiaca na superpočítači, ktorý vznikol chemickou reakciou kremíka, uhlíka a na Zemi neznámeho prvku **orgorit**.\n\nSereon je paralelná existenčná vetva reality, ktorá funguje ako matematicky čistý a dokonale uzavretý systém. Nejde o napodobeninu, ale o autonómne prostredie s fixnými fyzikálnymi zákonmi, ktoré nepripúšťajú žiadne systémové chyby, externé zásahy ani narušenie kontinuity. Všetky procesy v tomto priestore sú definitívne, nezvratné a majú rovnakú ontologickú váhu ako v primárnej realite.\n\nSvet Sereon je založený na miere a súlade technológie s prírodou. Ide o sci-fi svet plný veľkolepej fauny a flóry, veľa politiky a tajomnej sily **yo**."
+      "id": "orgorit",
+      "title": "Čo je orgorit",
+      "pub": true,
+      "html": "<p>Orgorit je hlavný element celého sveta Sereon. Je to exotický prvok, ktorý sa ťaží vo forme rudy. Z pohľadu chémie je to prvok ako každý iný, no s mimoriadnymi vlastnosťami.</p><h2>Základné vlastnosti</h2><ul><li>Je veľmi drahý a veľmi užitočný.</li><li>Neoxiduje a je pevný.</li><li>Je magnetický.</li><li>Má v sebe uloženú pulzujúcu energiu. Vďaka nej má elektrón v jeho obale dráhu v tvare trojuholníka a tento tvar je stabilný a nemení sa.</li><li>Dokáže viesť akúkoľvek energiu a premeniť ju na magnetickú silu, ktorou pôsobí aj na nemagnetické objekty.</li><li>Dokáže túto energiu premiestniť na iné miesto, než je on sám, a preniesť ju do iných objektov.</li></ul><h2>Pôvod</h2><p>Orgorit sa nikde inde v galaxii nenachádza, pretože pochádza z počiatkov celého vesmíru. Väčšina jeho atómov sa stabilizovala do podoby vodíka, z ktorého potom vznikali ďalšie prvky.</p><p>Kedysi dávno, v staroveku, ho našiel človek, ktorého pohlavie nie je známe. Pôsobením svetla zreagoval orgorit s kremíkom a uhlíkom a vznikla štruktúra z miliónov primitívnych tranzistorov, teda superpočítač. Práve z neho vznikla simulácia, z ktorej sa stal svet Sereon.</p><h2>Orgorit v živých bytostiach</h2><p>V ľudskom alebo inom inteligentnom tele pôsobí podobne ako midichloriány v Star Wars. Rozdiel je v tom, že vyžaduje veľa sústredenia. Práve vďaka nemu môže vzniknúť sila <strong>yo</strong>. Orgorit obsahuje aj symbiotická <strong>múdra huba</strong>, ktorá s jeho pomocou zvyšuje schopnosti yo.</p><h2>Využitie</h2><ul><li>elektronické zariadenia</li><li>používanie sily yo</li><li>ťažba a stavba: obrovské zásoby orgoritu má napríklad planéta Konor</li><li>luxus: používa sa aj na veľmi drahé domy a rôzne okázalé veci</li></ul>"
     },
     {
-      "id": "povod",
-      "title": "Pôvod sveta",
-      "text": "## Orgorit\nKedysi dávno, v staroveku, na súradnici [eth . x . x .] žil jeden človek (pohlavie nie je známe) a našiel prvok **orgorit**, ktorý nikde inde v galaxii nie je, lebo pochádza z počiatkov celého vesmíru. Väčšina jeho atómov sa stabilizovala do podoby vodíka, vďaka ktorému potom vznikali iné prvky. Prvok má stabilnú, ale slabú pulzujúcu energiu, ktorá trajektóriu jeho elektrónu zakrivuje do tvaru trojuholníka.\n\n## Superpočítač\nPôsobením svetla na jeho povrch orgorit zreagoval s kremíkom a uhlíkom v etosfére a vytvoril štruktúru, ktorá bola vlastne primitívna verzia tranzistora. Nebol to len jeden tranzistor, ale milióny, čo z neho robilo superpočítač.\n\nTento muž sa dokázal s počítačom prepojiť a vytvoriť v ňom simuláciu kopírujúcu vtedajšiu realitu, čo mu ukázalo počiatky reality aj ľudstva. Realita sa mu však zdala príliš živá a začal sa obávať zneužitia v zlých rukách. Preto kopírovanie našej reality zastavil, čím sa zo simulácie stala paralelná vetva reality. Superpočítač potom vyhodil do pre neho neznámeho a pre ostatných nedosiahnuteľného priestoru, dnešného vesmíru. Urobil mu obal a vykoval naň nápis s jeho menom: **Sereon**.\n\n## Rozdelenie\nOkolo polovice času medzi vypustením a narodením autora sa prekrižila trajektória asteroidu a superpočítača. Sereon sa rozdelil na hlavný, najväčší kus, na menší, ale taktiež dôležitý kus (jeden z rohov superpočítača) a tisíce malých úlomkov. Hlavný kus sa ďalej vzďaľoval od Zeme, menší sa spolu s úlomkami vracal k Zemi.\n\n## Prepojenie so Zemou\nPo uplynutí ďalšieho času sa do autorovho mozgu jednej noci zrážkou dostal najväčší z vracajúcich sa úlomkov. V jeho zhruba siedmom roku života sa mu začali neuróny prepájať s týmto úlomkom, čo malo za dôsledok vznik nového člena simulácie: jeho avatara, ním ovládanej repliky. Tým sa Zem prepojila so Sereonom. Avatar je **Džerafej**, prvá plnohodnotne navrhnutá postava tohto sveta."
-    },
-    {
-      "id": "technologie",
-      "title": "Technológie",
-      "text": "Sereon je plný technológií, fauny a flóry. Napríklad:\n\n## Modulárny mobilný PC\nMá nastaviteľný operačný systém, vymeniteľné komponenty a veľkosť vreckového mobilného telefónu.\n\n## Vlastníctvo\nVlastníctvo existuje v podobe digitálneho blockchainu, naviazaného na fyzický doklad vlastníctva: kartičku veľkosti TCG kartičky.\n\n## Rýchle cestovanie\nFunguje na základe ďalšej dimenzie alebo predvýpočtov, teda výpočtov, ktoré predurčujú celú štvrtú dimenziu (čas), čiže ju tvoria.\n\n- Vesmírna loď v Sereone získa dáta meraním určitých, na prvý pohľad menej stabilných častíc menších ako atóm. Nestabilita vychádza zo špecifických vzorcov.\n- Tak loď získa informácie o svojej budúcnosti.\n- Potom prejde do subdimenzionálneho priestoru a v ňom vyberie súradnice na štvrtej dimenzii, času.\n- Vytvorí výpočet pre nové súradnice pre lepšie mapovanie.\n- Neskôr prejde zo subdimenzionálneho priestoru do reálneho a ocitne sa na mieste, ktoré tie súradnice predstavovali."
-    },
-    {
-      "id": "mudra-huba",
-      "title": "Múdra huba",
-      "text": "Symbiotická huba, ktorá dodáva svojmu hostiteľovi nadpriemerné schopnosti sústredenia a zvyšuje mu schopnosť používať orgorit, teda silu **yo**.\n\n## Ako zvyšuje sústredenie\nMúdra huba komunikuje s telom tak, že svoje mycélium prevedie cez stred neurónov, čím sa dostane priamo do nervovej sústavy a môže s ňou komunikovať.\n\n## Sken mysle\nSken slúži na uloženie myšlienok a ich následné učenie a využitie. Používajú sa pri ňom syntetické žilky inšpirované múdrou hubou.\n\n- Na začiatku operácie sa centrálna časť nervovej sústavy oskenuje pre vykonávanie činnosti, aby sa vedelo, kade snímať.\n- Žilka sa do ľudských nervov dostane pomocou určitého zariadenia.\n\n## Zariadenie na zavedenie žilky\n- hadička pre vodivú tekutinu\n- hrot s dierkou pre túto tekutinu\n- lanká pre ovládanie smeru hrotu\n- robot ovládajúci lanká\n\n## Fungovanie\nRobot ovláda lankami smer a pohyb hrotu, ktorý po svojej ceste zanecháva vodivú tekutinu. Po osadení tekutiny robot začne prijímať impulzy vytvorené telom a získava informácie cez vopred oskenovanú cestu.\n\n## Zapisovanie do mozgu\nV tomto procese sa žilky osadia do skenom určených ciest a touto synteticky vytvorenou cestou sa pošlú slabé impulzy, ktoré spustia spájanie neurónov. Všetky informácie sa následne uložia do multimediálnej karty."
-    },
-    {
-      "id": "multimedialna-karta",
-      "title": "Multimediálna TCG karta",
-      "text": "Karta veľkosti TCG kartičky, ktorá je schopná pojať veľké množstvo informácií.\n\n## Na čo sa používa\n- uchovávanie informácií o určitom objekte pre decentralizovaný systém vlastníctva\n- informácie o určitom skene skillu\n- ukladanie rôznych médií\n- uloženie celého skenu ľudského mozgu a vedomia\n\n## Veľkosti\nKarta existuje vo viacerých veľkostiach podľa požadovaného množstva úložného priestoru."
-    },
-    {
-      "id": "vesmirne-lode",
-      "title": "Vesmírne lode",
-      "text": "Lode sa delia na **súkromné** a **štátne**. Súkromné musia byť vopred vyrobené podľa určitých noriem a pravidiel, kým štátne sa nijako neobmedzujú, kvôli možnej výrobe silných zbraní.\n\n## Súkromné\n- **Veľké:** veľká loď prístupná verejnosti, slúži prevažne ako domov, na diaľkové cestovanie a podobne.\n- **Veľké cargo:** veľká vesmírna loď prirovnateľná k tankeru.\n- **Malé cargo:** zmenšená, lacnejšia verzia veľkého carga s inou konštrukciou uchytenia cargo častí.\n- **Osobné malé cargo:** vesmírna loď prirovnateľná k dodávke, slúži na osobné účely.\n- **Osobné:** malá vesmírna loď, často taká, ktorá nie je stavaná na let do kozmu, alebo môže ísť v obmedzenom režime, čo je veľmi zriedkavé. Väčšinou sa používa na krátke vzdialenosti.\n\n## Štátne\n**Obchodné** sú všetky štátne vesmírne lode stavané na mierumilovné účely.\n\n## Vojnová technika\n- **Vlajkové lode:** veľké lode, ktoré nesú tie ostatné a zároveň slúžia ako transport pre veliteľov a stratégov.\n- **Bombardéry:** malé alebo stredné lode, ktoré nosia buď zhadzovateľnú, časovanú alebo ovládanú nálož, alebo iné zariadenia.\n- **Nosiče dronov:** druh stíhacej techniky, ktorá nesie so sebou letku dronov a je pre ne centrálnym uzlom komunikácie.\n- **Stíhače:** najmenší druh z tohto zoznamu, skonštruovaný len pre jedného pilota a vybavený len malými paľnými zbraňami. Dá sa naň upevniť aj iná väčšia technika podľa určenej hmotnosti."
-    },
-    {
-      "id": "planety",
-      "title": "Planéty",
-      "text": "## Konor\nPlanéta pristátia Džudžunov. Obsahuje obrovské bohatstvo v podobe nerastných surovín vrátane orgoritu."
-    },
-    {
-      "id": "postavy",
-      "title": "Postavy",
-      "text": "## Džerafej\nAvatar autora. Gear zdedil po otcovi a matke, čo mu umožňuje rôzne veci.\n\n## Rodina\nDžerafejovi rodičia patrili do odnože džudžunského kráľovského rodu s priezviskom **Mun**. Otec sa volal **Jen Mun** a matka **Jena**.\n\nPo pristátí na planéte, kam pricestovali ako utečenci, sa rodičia pri prvom verejnom vystúpení rozhodli ísť na východ, na ešte nepreskúmanú planétu. Džerafej mal vtedy zhruba 2 roky. V dave ľudí ich však zavraždil dodnes neznámy páchateľ. Do svojich 15 rokov bol Džerafej vychovávaný zákonom určeným opatrovateľom.\n\n## Priatelia a učiteľ\nV pokročilej fáze života sa Džerafej stretáva s rôznymi priateľmi. Jedným z nich je muž, neskôr jeho učiteľ, ktorého stretne na planéte, kde spolu s ostatnými z Džudžunska pristáli ako utekajúci pred vojnou a chceli sa tam usadiť. Ten muž sa tam nachádzal už desiatky rokov.\n\nDžerafeja priviedol do svojej starej laboratórnej miestnosti, kde hľadal zázračnú hubu a staré vzorky. Tam Džerafej nadobudol jeho poznatky o **yo**, lebo sa nechtiac, ale pozitívne prepojil s medziplanetárnym symbiontom menom **múdra huba**. Vďaka tomu sa naučil a zlepšil aj zložitejšie využitia yo a stal sa plnohodnotným yo užívateľom. Pri nadobudnutí múdrej huby ju nadobudol aj jeho miláčik Crew-cute.\n\n## Džerafejov miláčik\n- Crew-cute\n\n## Džerafejov gear\nPo otcovi zdedené:\n- yo palica, ktorá sa traduje po generácie v Džerafejovej rodine\n- prastará maska charakteristická pre jeho rod\n\nPo matke zdedené:\n- plášť bylinkárov\n- multifunkčný multi-tool\n- starý Recore generácie 7, v ktorom je múdra huba"
-    },
-    {
-      "id": "staty",
-      "title": "Štáty",
-      "text": "## Džudžunská federácia\nNárod z jednej planéty, ktorého kultúra je zameraná na prepojenie sveta technológií a sveta prírody, pričom všetko spolu súvisí. Funguje ako konštitučná demokracia, má veľmi dobré podmienky pre podnikateľov a kultúrou sa podobá skôr na čínsku, alebo skôr japonskú.\n\n## Garácka republika\nNárod, ktorého celá kultúra a ideológia je zameraná na technológie, udržateľnosť a úplne sci-fi atmosféru. Kultúra je takmer európska, ale podnikateľské podmienky nie sú veľmi dobré, lebo trh ovládajú veľkí giganti podobajúci sa monopolu.\n\n## ________ obchodná federácia\nNárod založený na obchode, medziplanetárnom prevoze a pustovníkoch. Všetci sú rozptýlení po galaxii, ale ide o jeden národ s veľmi dobrými podmienkami pre obchod. Nachádza sa v ňom najviac dôveryhodných bánk a veľa sa sústreďuje na svoj finančný stav."
-    },
-    {
-      "id": "historia",
-      "title": "História multi-toolov",
-      "text": "História multi-toolov a modulárnych mobilných PC:\n\n- Na počiatku, ako u nás, boli len tlačidlové mobily.\n- Neskôr prišli dotykové mobily, ale operačnému systému tohto druhu vládla iba jedna firma.\n- Potom prišiel multi-tool, ktorý bol open source a podporoval jednoduchý operačný systém.\n- Neskôr sa objavil modulárny open source počítač, ktorý sa zmestil do vrecka a mal milión využití.\n- Spoločnosť pochopila, že ak chce zvýšiť jeho výkon, potrebuje zaistiť menšie množstvo vstupov, a tak bola dotyková obrazovka nahradená intuitívnymi tlačidlami.\n- Neskôr sa zvýšili výkony čipov a došlo ku kombinácii dotykovej obrazovky a tlačidiel."
+      "id": "yo",
+      "title": "Čo je yo",
+      "pub": true,
+      "html": "<p>Yo je ľudská schopnosť manipulovať s objektmi na diaľku alebo prenášať energiu na diaľku. V určitej forme dokáže pomôcť aj telepatii. Je to tajomná sila sveta Sereon.</p><h2>Ako funguje</h2><p>Yo stojí na orgorite, ktorý je prítomný v tele človeka alebo inej inteligentnej bytosti. Orgorit vie viesť energiu a pôsobiť magnetickou silou aj na nemagnetické objekty, a preto sa cez neho dá ovplyvňovať vzdialený objekt alebo prenášať energia. Používanie yo vyžaduje veľa sústredenia.</p><h2>Čo yo dokáže</h2><ul><li>manipulovať s objektmi na diaľku</li><li>prenášať energiu na diaľku</li><li>v určitej forme pomáhať telepatii</li></ul><h2>Yo citlivosť</h2><p>Každý človek vníma yo inak. V svete Sereon sa meria <strong>yo citlivosť</strong> a <strong>yo vnemy</strong>. Skúšajú ich napríklad politickí predstavitelia, keď posudzujú mladého dediča významného rodu spolu s jeho povahou, názormi a intuíciou.</p><h2>Múdra huba</h2><p>Múdra huba je symbiont, ktorý schopnosti yo zvyšuje. Jej mycélium sa dostane priamo do nervovej sústavy a pomáha neurónom spracovať sústredenosť na manipulované objekty. Vďaka nej sa dajú naučiť aj zložitejšie využitia yo a človek sa stane plnohodnotným <strong>yo užívateľom</strong>.</p><h2>Yo v rodinách</h2><p>Schopnosť sa často dedí v rodoch a v rodine sa odovzdávajú aj pomôcky, napríklad <strong>yo palica</strong>, ktorá sa v rodine Džerafeja Muna traduje po generácie.</p>"
     }
   ]
 };
-let data=DEFAULT, token=null, admin=false, dirty=false;
+let data=DEFAULT, token=null, admin=false, dirty=false, privOK=false;
 try{token=sessionStorage.getItem('sereon_token')}catch(e){}
 
 const $=s=>document.querySelector(s);
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
 function mdToHtml(text){
   let out='',list=false;
@@ -208,35 +191,64 @@ function mdToHtml(text){
 }
 const OK=new Set(['P','H2','H3','UL','OL','LI','STRONG','B','EM','I','BR','A']);
 function clean(html){
-  const t=document.createElement('template'); t.innerHTML=html;
+  const t=document.createElement('template'); t.innerHTML=html||'';
   (function walk(n){[...n.childNodes].forEach(c=>{
     if(c.nodeType===1){ walk(c);
-      if(!OK.has(c.tagName)) c.replaceWith(...c.childNodes);
+      if(c.tagName==='DIV'){ const p=document.createElement('p'); while(c.firstChild)p.appendChild(c.firstChild); c.replaceWith(p) }
+      else if(!OK.has(c.tagName)) c.replaceWith(...c.childNodes);
       else [...c.attributes].forEach(a=>{ if(!(c.tagName==='A'&&a.name==='href'&&/^https?:/i.test(a.value))) c.removeAttribute(a.name) });
     } else if(c.nodeType!==3) c.remove();
   })})(t.content);
   return t.innerHTML;
 }
-function normalize(){ data.pages.forEach(p=>{ if(p.html==null){p.html=mdToHtml(p.text||'')} delete p.text }) }
-function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3500)}
-const curId=()=>decodeURIComponent(location.hash.replace(/^#\/?/,''))||data.pages[0].id;
-const curPage=()=>data.pages.find(p=>p.id===curId())||data.pages[0];
+function normalize(d){
+  d.pages=d.pages||[];
+  d.pages.forEach(p=>{
+    if(p.sections){ // starší formát po častiach: spojiť; ak bola niektorá časť skrytá, stránka zostane skrytá
+      if(p.sections.some(s=>s.pub===false)) p.pub=false;
+      p.html=p.sections.map(s=>s.html).join('');
+      delete p.sections;
+    }
+    if(p.html==null) p.html=mdToHtml(p.text||'');
+    delete p.text;
+    if(p.pub==null) p.pub=true;
+    if(!p.id) p.id=uid();
+  });
+  return d;
+}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',5000)}
 
+/* what the current viewer may see */
+const pageVisible=p=>!!p.pub;
+const vis=()=>admin?data.pages:data.pages.filter(pageVisible);
+const curId=()=>decodeURIComponent(location.hash.replace(/^#\/?/,''));
+const curPage=()=>{const v=vis(); return v.find(p=>p.id===curId())||v[0]||null};
+function publicData(){
+  return {siteTitle:data.siteTitle,tagline:data.tagline,
+    pages:data.pages.filter(pageVisible).map(p=>({id:p.id,title:p.title,pub:true,html:clean(p.html)}))};
+}
+
+/* drawing */
 function drawMenu(){
-  const id=curPage().id;
-  $('#menu').innerHTML=data.pages.map(p=>`<a href="#/${encodeURIComponent(p.id)}" class="${p.id===id?'on':''}">${esc(p.title)}</a>`).join('');
-  $('#pageName').innerHTML='<b>'+esc(curPage().title)+'</b>';
-  if(document.activeElement!==$('#siteTitle')) $('#siteTitle').textContent=data.siteTitle;
-  document.title=data.siteTitle;
+  const cp=curPage(), v=vis();
+  $('#menu').innerHTML=v.length?v.map(p=>`<a href="#/${encodeURIComponent(p.id)}" class="${cp&&p.id===cp.id?'on':''}">${esc(p.title)}${admin&&!pageVisible(p)?'<span class="lk">🔒 skryté</span>':''}</a>`).join(''):'<a>Zatiaľ nič</a>';
+  $('#pageName').innerHTML=cp?'<b>'+esc(cp.title)+'</b>':'';
+  if(document.activeElement!==$('#siteTitle')) $('#siteTitle').textContent=data.siteTitle||'Sereon';
+  document.title=data.siteTitle||'Sereon';
+}
+function updatePageBtn(){
+  const p=curPage(); const b=$('#togPage'); if(!b) return;
+  b.textContent=p?('Podstránka: '+(p.pub?'viditeľná (skryť)':'skrytá (zverejniť)')):'Podstránka: –';
 }
 function drawView(){
-  const p=curPage(), first=p.id===data.pages[0].id;
-  $('#view').innerHTML=`<p class="hint">Režim úprav: klikni priamo do nadpisu alebo textu a píš. Formátovanie nájdeš v lište dole.</p>
-   <h1 id="vTitle"></h1>${first?'<p class="tag" id="vTag"></p>':''}<div id="vBody">${clean(p.html)}</div>`;
+  const p=curPage(), v=$('#view');
+  if(!p){ v.innerHTML='<h1>Sereon</h1><p>Zatiaľ tu nie je zverejnený žiadny obsah.</p>'; drawMenu(); updatePageBtn(); applyEdit(); return }
+  const first=p===vis()[0];
+  v.innerHTML=(admin?`<p class="hint">Režim úprav: klikni do nadpisu alebo textu a píš. </p><div class="row" style="margin:0 0 16px"><span class="badge ${p.pub?'':'off'}">${p.pub?'Verejná podstránka':'Skrytá podstránka'}</span><button id="togPage2">${p.pub?'Skryť pred návštevníkmi':'Zverejniť pre návštevníkov'}</button></div>`:'')
+   +`<h1 id="vTitle"></h1>${first?'<p class="tag" id="vTag"></p>':''}<div id="vBody">${clean(p.html)}</div>`;
   $('#vTitle').textContent=p.title;
   if(first) $('#vTag').textContent=data.tagline||'';
-  drawMenu();
-  applyEdit();
+  drawMenu(); updatePageBtn(); applyEdit();
   window.scrollTo(0,0);
 }
 function applyEdit(){
@@ -244,9 +256,12 @@ function applyEdit(){
   const set=(el,on)=>{ if(el){ if(on) el.setAttribute('contenteditable','true'); else el.removeAttribute('contenteditable') } };
   set($('#vTitle'),admin); set($('#vTag'),admin); set($('#vBody'),admin); set($('#siteTitle'),admin);
 }
-function markDirty(){ dirty=true }
+
+/* working copy: survives an accidental refresh */
+let wt; function markDirty(){ dirty=true; clearTimeout(wt); wt=setTimeout(()=>{try{localStorage.setItem('sereon_work',JSON.stringify(data))}catch(e){}},400) }
+
 document.addEventListener('input',e=>{
-  if(!admin) return; const p=curPage(); const t=e.target;
+  if(!admin) return; const t=e.target, p=curPage(); if(!p) return;
   if(t.id==='vTitle'){ p.title=t.textContent.trim()||'Bez názvu'; drawMenu(); markDirty() }
   else if(t.id==='vTag'){ data.tagline=t.textContent; markDirty() }
   else if(t.id==='siteTitle'){ data.siteTitle=t.textContent.trim()||'Sereon'; document.title=data.siteTitle; markDirty() }
@@ -263,8 +278,9 @@ window.addEventListener('beforeunload',e=>{ if(admin&&dirty){e.preventDefault();
 $('#tb').addEventListener('mousedown',e=>e.preventDefault());
 $('#tb').addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return;
-  const body=$('#vBody'); const sel=getSelection();
-  if(!body||!sel.rangeCount||!(body.contains(sel.anchorNode))){ toast('Najprv klikni do textu stránky.'); return }
+  const sel=getSelection(); const node=sel.rangeCount?sel.anchorNode:null;
+  const el=node&&(node.nodeType===1?node:node.parentElement); const body=el&&el.closest('#vBody');
+  if(!body){ toast('Najprv klikni do textu podstránky.'); return }
   const c=b.dataset.c;
   if(c==='bold') document.execCommand('bold');
   else if(c==='italic') document.execCommand('italic');
@@ -277,7 +293,7 @@ $('#tb').addEventListener('click',e=>{
   const p=curPage(); p.html=clean(body.innerHTML); markDirty();
 });
 
-/* Community panel */
+/* community panel */
 function showComm(which){
   $('#tabDiscord').classList.toggle('on',which==='d');
   $('#tabGithub').classList.toggle('on',which==='g');
@@ -304,62 +320,118 @@ document.addEventListener('click',e=>{if(!e.target.closest('#menuWrap'))$('#menu
 $('#menu').addEventListener('click',()=>$('#menu').classList.remove('open'));
 window.addEventListener('hashchange',drawView);
 
-/* admin */
-function setAdmin(on){
-  admin=on; $('#adminbar').classList.toggle('on',on); $('#adminBtn').style.display=on?'none':'';
-  document.body.style.paddingBottom=on?'74px':''; drawView();
-}
-$('#adminBtn').onclick=()=>{$('#loginMsg').textContent='';$('#login').showModal()};
-$('#loginCancel').onclick=()=>$('#login').close();
+/* GitHub helpers */
 const gh=(path,opt={})=>fetch('https://api.github.com'+path,{...opt,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+token,...(opt.headers||{})}});
+const b64enc=s=>btoa(unescape(encodeURIComponent(s)));
+const b64dec=s=>decodeURIComponent(escape(atob(s.replace(/\s/g,''))));
 async function verify(){
   const u=await gh('/user'); if(!u.ok) throw new Error('Token nie je platný.');
   if((await u.json()).login.toLowerCase()!==CFG.owner.toLowerCase()) throw new Error('Tento účet nie je vlastník stránky.');
   const r=await gh(`/repos/${CFG.owner}/${CFG.repo}`); if(!r.ok) throw new Error('Token nemá prístup k repozitáru sereon.');
-  const rj=await r.json(); if(!rj.permissions||!rj.permissions.push) throw new Error('Token nemá právo zapisovať.');
+  const rj=await r.json(); if(!rj.permissions||!rj.permissions.push) throw new Error('Token nemá právo zapisovať do repozitára sereon.');
+  privOK=false; let why='';
+  try{
+    const pr=await gh(`/repos/${CFG.owner}/${CFG.privRepo}`);
+    if(!pr.ok) why='repozitár '+CFG.privRepo+' neexistuje alebo ho token nevidí';
+    else { const pj=await pr.json(); if(!pj.private) why='repozitár '+CFG.privRepo+' nie je súkromný'; else if(!pj.permissions||!pj.permissions.push) why='token nemá právo zapisovať do '+CFG.privRepo; else privOK=true }
+  }catch(e){ why='nepodarilo sa overiť '+CFG.privRepo }
+  const ps=$('#privStatus');
+  ps.className='pst'+(privOK?'':' warn');
+  ps.textContent=privOK?'Skryté podstránky: súkromný repozitár '+CFG.privRepo+' ✓':'Skryté podstránky: len v tomto prehliadači ⚠ ('+why+')';
 }
+async function putFile(repo,path,obj,msg){
+  const url=`/repos/${CFG.owner}/${repo}/contents/${path}`;
+  for(let attempt=0;attempt<3;attempt++){
+    let sha; const cur=await gh(url); if(cur.ok) sha=(await cur.json()).sha; else if(cur.status!==404) throw new Error('Čítanie '+path+' zlyhalo ('+cur.status+')');
+    const r=await gh(url,{method:'PUT',body:JSON.stringify({message:msg,content:b64enc(JSON.stringify(obj,null,2)+'\n'),...(sha?{sha}:{})})});
+    if(r.ok) return true;
+    if(r.status!==409&&r.status!==422) throw new Error('Zápis '+path+' zlyhal ('+r.status+')');
+  }
+  throw new Error('Zápis '+path+' zlyhal (konflikt verzií)');
+}
+async function loadFull(){
+  let loaded=false;
+  if(privOK){
+    try{ const r=await gh(`/repos/${CFG.owner}/${CFG.privRepo}/contents/${CFG.privFile}`); if(r.ok){ const j=await r.json(); data=normalize(JSON.parse(b64dec(j.content))); loaded=true } }catch(e){}
+  }
+  if(!loaded){ try{ const s=localStorage.getItem('sereon_full'); if(s){ data=normalize(JSON.parse(s)); loaded=true } }catch(e){} }
+  try{ const w=localStorage.getItem('sereon_work'); if(w){ data=normalize(JSON.parse(w)); dirty=true; toast('Obnovené neuložené zmeny z minulej relácie.') } }catch(e){}
+}
+
+/* admin session */
+function setAdmin(on){
+  admin=on; $('#adminbar').classList.toggle('on',on); $('#adminBtn').style.display=on?'none':'';
+  drawView();
+  document.body.style.paddingBottom=on?($('#adminbar').offsetHeight+10)+'px':'';
+}
+$('#adminBtn').onclick=()=>{$('#loginMsg').textContent='';$('#login').showModal()};
+$('#loginCancel').onclick=()=>$('#login').close();
+async function enter(){ await verify(); await loadFull(); setAdmin(true) }
 $('#loginOk').onclick=async()=>{
   token=$('#tok').value.trim(); $('#loginMsg').textContent='Overujem…';
-  try{ await verify(); try{sessionStorage.setItem('sereon_token',token)}catch(e){} $('#tok').value=''; $('#login').close(); setAdmin(true); toast('Prihlásený. Klikni do textu a píš.'); }
+  try{ await enter(); try{sessionStorage.setItem('sereon_token',token)}catch(e){} $('#tok').value=''; $('#login').close(); toast('Prihlásený. Klikni do textu a píš.'); }
   catch(e){ token=null; $('#loginMsg').textContent=e.message }
 };
 $('#logout').onclick=()=>{
-  if(dirty&&!confirm('Máš neuložené zmeny. Naozaj sa odhlásiť?')) return;
-  token=null;try{sessionStorage.removeItem('sereon_token')}catch(e){} dirty=false; setAdmin(false);
+  if(dirty&&!confirm('Máš neuložené zmeny. Naozaj sa odhlásiť? (Zostanú v tomto prehliadači a obnovia sa pri ďalšom prihlásení.)')) return;
+  token=null; try{sessionStorage.removeItem('sereon_token')}catch(e){}
+  const keep=dirty; dirty=false; setAdmin(false); if(!keep) {}
+  loadPublic().then(drawView);
 };
 
+/* page / section operations */
+const togglePage=()=>{ const p=curPage(); if(!p) return; p.pub=!p.pub; markDirty(); const y=scrollY; drawView(); scrollTo(0,y) };
+$('#togPage').onclick=togglePage;
+$('#view').addEventListener('click',e=>{ if(admin&&e.target.id==='togPage2') togglePage() });
 $('#addPage').onclick=()=>{
-  const id='strana-'+Date.now().toString(36);
-  data.pages.push({id,title:'Nová stránka',html:'<p>Sem napíš text.</p>'}); markDirty(); location.hash='#/'+id;
+  const id='strana-'+uid(); data.pages.push({id,title:'Nová podstránka',pub:false,html:'<p>Sem napíš text.</p>'});
+  markDirty(); location.hash='#/'+id; drawView();
   setTimeout(()=>{const t=$('#vTitle'); if(t){t.focus(); getSelection().selectAllChildren(t)}},50);
 };
-function move(d){ const i=data.pages.indexOf(curPage()), j=i+d; if(j<0||j>=data.pages.length) return;
+function move(d){ const p=curPage(); if(!p) return; const i=data.pages.indexOf(p), j=i+d; if(j<0||j>=data.pages.length) return;
   [data.pages[i],data.pages[j]]=[data.pages[j],data.pages[i]]; markDirty(); drawMenu(); toast('Poradie v menu zmenené') }
 $('#up').onclick=()=>move(-1); $('#down').onclick=()=>move(1);
 $('#delPage').onclick=()=>{
+  const p=curPage(); if(!p) return;
   if(data.pages.length<2) return toast('Musí zostať aspoň jedna stránka.');
-  if(!confirm('Naozaj zmazať stránku „'+curPage().title+'“?')) return;
-  data.pages.splice(data.pages.indexOf(curPage()),1); markDirty(); location.hash='#/'+data.pages[0].id; drawView();
+  if(!confirm('Naozaj zmazať stránku „'+p.title+'“?')) return;
+  data.pages.splice(data.pages.indexOf(p),1); markDirty(); location.hash='#/'+data.pages[0].id; drawView();
 };
-const payload=()=>JSON.stringify(data,null,2)+'\n';
-$('#dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([payload()],{type:'application/json'}));a.download='content.json';a.click()};
+$('#discard').onclick=async()=>{
+  if(!confirm('Zahodiť všetky neuložené zmeny a načítať naposledy uloženú verziu?')) return;
+  try{localStorage.removeItem('sereon_work')}catch(e){}
+  dirty=false; await loadFull(); drawView(); toast('Neuložené zmeny zahodené.');
+};
+$('#dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='sereon-zaloha.json';a.click()};
+
+/* save and publish */
+let saving=false;
 $('#publish').onclick=async()=>{
+  if(saving) return; saving=true; const btn=$('#publish'); btn.disabled=true; btn.textContent='Ukladám…';
   try{
     await verify();
-    const path=`/repos/${CFG.owner}/${CFG.repo}/contents/${CFG.file}`;
-    let sha; const cur=await gh(path); if(cur.ok) sha=(await cur.json()).sha;
-    const body={message:'Úprava obsahu cez režim správcu',content:btoa(unescape(encodeURIComponent(payload()))),...(sha?{sha}:{})};
-    const r=await gh(path,{method:'PUT',body:JSON.stringify(body)});
-    if(!r.ok) throw new Error('Zápis zlyhal ('+r.status+')');
-    dirty=false; toast('Uložené. Verejná stránka sa obnoví do minúty.');
-  }catch(e){toast(e.message)}
+    try{localStorage.setItem('sereon_full',JSON.stringify(data))}catch(e){}
+    await putFile(CFG.repo,CFG.file,publicData(),'Publikovaný obsah (režim správcu)');
+    let msg='Uložené a publikované. Verejná stránka sa obnoví do minúty.';
+    if(privOK){
+      try{ await putFile(CFG.privRepo,CFG.privFile,data,'Pracovná verzia vrátane skrytých častí') }
+      catch(e){ msg='Verejná časť je uložená, no skryté podstránky sa nepodarilo uložiť na GitHub ('+e.message+'). Zostali v tomto prehliadači.' }
+    } else msg+=' Skryté podstránky sú uložené len v tomto prehliadači.';
+    dirty=false; try{localStorage.removeItem('sereon_work')}catch(e){}
+    toast(msg);
+  }catch(e){ toast('Uloženie zlyhalo: '+e.message+' Zmeny zostávajú v tomto prehliadači.') }
+  finally{ saving=false; btn.disabled=false; btn.textContent='Uložiť a publikovať' }
 };
 
 /* start */
-(async()=>{
+async function loadPublic(){
   try{const r=await fetch(CFG.file+'?'+Date.now()); if(r.ok) data=await r.json()}catch(e){}
-  normalize(); showComm('d'); drawView();
-  if(token){ try{await verify();setAdmin(true)}catch(e){token=null} }
+  normalize(data);
+}
+(async()=>{
+  try{document.execCommand('defaultParagraphSeparator',false,'p')}catch(e){}
+  normalize(data); await loadPublic(); showComm('d'); drawView();
+  if(token){ try{ await enter() }catch(e){ token=null } }
 })();
 </script>
 </body>
