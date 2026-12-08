@@ -27,9 +27,10 @@ Tlačidlo **Správca** dole → vlož token. Vidíš všetky podstránky v menu 
 
 Pozor: už zverejnený text zostáva v histórii commitov verejného repozitára aj po skrytí.
 
-## Ďalšie podstránky (skryté)
-Súbor `draft.json` obsahuje všetky témy sveta. Orgorit a Yo sú verejné, ostatné skryté.
-Skryté podstránky nesmú byť v `index.html` ani v `content.json`, lebo tie sú verejné. Nahraj ich takto:
-- **Súkromný repozitár:** nahraj `draft.json` do koreňa repozitára `sereon-private`. Po prihlásení ich uvidíš v menu s 🔒.
-- **Bez súkromného repozitára:** v režime správcu klikni na **Nahrať ďalšie podstránky zo zálohy** a vyber `draft.json`.
-Potom každú podstránku zverejníš tlačidlom **Zverejniť pre návštevníkov** a klikneš na **Uložiť a publikovať**.
+## Všetky témy sú na stránke
+`content.json` aj `index.html` obsahujú všetkých 12 podstránok ako verejné. V režime správcu si ktorúkoľvek skryješ
+tlačidlom **Skryť pred návštevníkmi** a klikneš na **Uložiť a publikovať**. Skrytá podstránka zmizne z menu aj z verejného `content.json`
+a v správcovi ju vidíš s 🔒, môžeš ju kedykoľvek znova zverejniť.
+
+Pozor: v `index.html` zostáva zabudovaná záložná kópia všetkých podstránok (použije sa len ak sa `content.json` nenačíta)
+a v histórii GitHubu zostane aj starší zverejnený text. Ak by niečo malo byť naozaj tajné, napíš mi a záložnú kópiu odstránim.
