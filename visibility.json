@@ -1,54 +1,18 @@
 {
-  "hidden": [
-    {
-      "id": "povod",
-      "title": "Pôvod sveta",
-      "pos": 3
-    },
-    {
-      "id": "technologie",
-      "title": "Technológie",
-      "pos": 4
-    },
-    {
-      "id": "mudra-huba",
-      "title": "Múdra huba",
-      "pos": 5
-    },
-    {
-      "id": "multimedialna-karta",
-      "title": "Multimediálna TCG karta",
-      "pos": 6
-    },
-    {
-      "id": "vesmirne-lode",
-      "title": "Vesmírne lode",
-      "pos": 7
-    },
-    {
-      "id": "planety",
-      "title": "Planéty",
-      "pos": 8
-    },
-    {
-      "id": "postavy",
-      "title": "Postavy",
-      "pos": 9
-    },
-    {
-      "id": "staty",
-      "title": "Štáty",
-      "pos": 10
-    },
-    {
-      "id": "historia",
-      "title": "História multi-toolov",
-      "pos": 11
-    },
-    {
-      "id": "ucet",
-      "title": "Účet v Sereone",
-      "pos": 12
-    }
-  ]
+  "order": [
+    "uvod",
+    "orgorit",
+    "yo",
+    "povod",
+    "technologie",
+    "mudra-huba",
+    "multimedialna-karta",
+    "vesmirne-lode",
+    "planety",
+    "postavy",
+    "staty",
+    "historia",
+    "ucet"
+  ],
+  "hidden": []
 }

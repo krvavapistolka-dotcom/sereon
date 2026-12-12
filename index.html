@@ -394,7 +394,7 @@ const DEFAULT={
   ]
 };
 const PRISTINE=JSON.stringify(DEFAULT);
-let lockedList=[], pubData=null, data=JSON.parse(PRISTINE), pubSource='vstavaná kópia (content.json sa nenašiel)', token=null, admin=false, dirty=false, privOK=false;
+let lockedList=[], orderList=[], pubData=null, data=JSON.parse(PRISTINE), pubSource='vstavaná kópia (content.json sa nenašiel)', token=null, admin=false, dirty=false, privOK=false;
 try{token=sessionStorage.getItem('sereon_token')}catch(e){}
 
 const $=s=>document.querySelector(s);
@@ -460,11 +460,12 @@ function menuHtml(v,cp){
   const items=v.map(p=>({p}));
   if(!admin){ const ids=new Set(v.map(p=>p.id));
     lockedList.filter(l=>l&&l.id&&!ids.has(l.id)).slice().sort((a,b)=>(a.pos||0)-(b.pos||0)).forEach(l=>items.splice(Math.min(l.pos||0,items.length),0,{l})) }
+  if(!admin&&orderList.length){ const ix=id=>{const k=orderList.indexOf(id);return k<0?1e6:k}; items.sort((a,b)=>ix((a.p||a.l).id)-ix((b.p||b.l).id)) }
   if(!items.length) return '<a>Zatiaľ nič</a>';
   return items.map(it=>it.l?`<span class="lockitem" role="link" aria-disabled="true" title="Zatiaľ zamknuté">🔒 ${esc(it.l.title||'')} <small>zamknuté</small></span>`
     :`<a href="#/${encodeURIComponent(it.p.id)}" class="${cp&&it.p.id===cp.id?'on':''}">${esc(it.p.title)}${admin&&!pageVisible(it.p)?'<span class="lk">🔒 skryté</span>':''}</a>`).join('');
 }
-function visibilityData(){ return {hidden:data.pages.map((p,i)=>({id:p.id,title:p.title,pos:i,vis:pageVisible(p)})).filter(x=>!x.vis).map(x=>({id:x.id,title:x.title,pos:x.pos}))} }
+function visibilityData(){ return {order:data.pages.map(p=>p.id),hidden:data.pages.map((p,i)=>({id:p.id,title:p.title,pos:i,vis:pageVisible(p)})).filter(x=>!x.vis).map(x=>({id:x.id,title:x.title,pos:x.pos}))} }
 function drawMenu(){
   const cp=curPage(), v=vis();
   $('#menu').innerHTML=menuHtml(v,cp);
@@ -602,6 +603,8 @@ function reconcile(full){
   const pd=pubData||{pages:[]}; const ids=new Set(pd.pages.map(p=>p.id));
   const out=pd.pages.map(p=>({...p,pub:true}));
   if(full&&full.pages) full.pages.forEach(p=>{ if(!ids.has(p.id)) out.push({...p,pub:false}) });
+  const ord=orderList.length?orderList:((full&&full.pages)||[]).map(p=>p.id);
+  if(ord.length){ const ix=id=>{const k=ord.indexOf(id);return k<0?1e6:k}; out.sort((a,b)=>ix(a.id)-ix(b.id)) }
   return {siteTitle:pd.siteTitle||(full&&full.siteTitle)||'Sereon',tagline:(pd.tagline!=null?pd.tagline:(full&&full.tagline))||'',pages:out};
 }
 async function loadFull(){
@@ -728,7 +731,7 @@ function updateSrc(){ const s=$('#srcStatus'); if(s) s.textContent='Verejný obs
 /* start */
 async function loadPublic(){
   try{const r=await fetch(CFG.file+'?'+Date.now()); if(r.ok){ data=await r.json(); pubSource='GitHub content.json' } else { data=JSON.parse(PRISTINE); pubSource='vstavaná kópia (content.json sa nenašiel, HTTP '+r.status+')' }}catch(e){ data=JSON.parse(PRISTINE); pubSource='vstavaná kópia (content.json sa nepodarilo načítať)' }
-  try{const rv=await fetch('visibility.json?'+Date.now()); if(rv.ok){ lockedList=(await rv.json()).hidden||[] }}catch(e){}
+  try{const rv=await fetch('visibility.json?'+Date.now()); if(rv.ok){ const vj=await rv.json(); lockedList=vj.hidden||[]; orderList=vj.order||[] }}catch(e){}
   normalize(data); pubData=JSON.parse(JSON.stringify(data)); updateSrc();
 }
 (async()=>{
