@@ -3,12 +3,6 @@
   "tagline": "Sci-fi svet v súlade technológie a prírody",
   "pages": [
     {
-      "id": "uvod",
-      "title": "Sereon ako svet",
-      "pub": true,
-      "html": "<p>Tento svet je v podstate simulácia bežiaca na superpočítači, ktorý vznikol chemickou reakciou kremíka, uhlíka a na Zemi neznámeho prvku <strong>orgorit</strong>.</p><p>Sereon je paralelná existenčná vetva reality, ktorá funguje ako matematicky čistý a dokonale uzavretý systém. Nejde o napodobeninu, ale o autonómne prostredie s fixnými fyzikálnymi zákonmi, ktoré nepripúšťajú žiadne systémové chyby, externé zásahy ani narušenie kontinuity. Všetky procesy v tomto priestore sú definitívne, nezvratné a majú rovnakú ontologickú váhu ako v primárnej realite.</p><p>Svet Sereon je založený na miere a súlade technológie s prírodou. Ide o sci-fi svet plný veľkolepej fauny a flóry, veľa politiky a tajomnej sily <strong>yo</strong>.</p>"
-    },
-    {
       "id": "orgorit",
       "title": "Čo je orgorit",
       "pub": true,
@@ -19,67 +13,6 @@
       "title": "Čo je yo",
       "pub": true,
       "html": "<p>Yo je ľudská schopnosť manipulovať s objektmi na diaľku alebo prenášať energiu na diaľku. V určitej forme dokáže pomôcť aj telepatii. Je to tajomná sila sveta Sereon.</p><h2>Ako funguje</h2><p>Yo stojí na orgorite, ktorý je prítomný v tele človeka alebo inej inteligentnej bytosti. Orgorit vie viesť energiu a pôsobiť magnetickou silou aj na nemagnetické objekty, a preto sa cez neho dá ovplyvňovať vzdialený objekt alebo prenášať energia. Používanie yo vyžaduje veľa sústredenia.</p><h2>Čo yo dokáže</h2><ul><li>manipulovať s objektmi na diaľku</li><li>prenášať energiu na diaľku</li><li>v určitej forme pomáhať telepatii</li></ul><h2>Yo citlivosť</h2><p>Každý človek vníma yo inak. V svete Sereon sa meria <strong>yo citlivosť</strong> a <strong>yo vnemy</strong>. Skúšajú ich napríklad politickí predstavitelia, keď posudzujú mladého dediča významného rodu spolu s jeho povahou, názormi a intuíciou.</p><h2>Múdra huba</h2><p>Múdra huba je symbiont, ktorý schopnosti yo zvyšuje. Jej mycélium sa dostane priamo do nervovej sústavy a pomáha neurónom spracovať sústredenosť na manipulované objekty. Vďaka nej sa dajú naučiť aj zložitejšie využitia yo a človek sa stane plnohodnotným <strong>yo užívateľom</strong>.</p><h2>Yo v rodinách</h2><p>Schopnosť sa často dedí v rodoch a v rodine sa odovzdávajú aj pomôcky, napríklad <strong>yo palica</strong>, ktorá sa v rodine Džerafeja Muna traduje po generácie.</p>"
-    },
-    {
-      "id": "povod",
-      "title": "Pôvod sveta",
-      "pub": true,
-      "html": "<h2>Orgorit</h2><p>Kedysi dávno, v staroveku, na súradnici [eth . x . x .] žil jeden človek (pohlavie nie je známe) a našiel prvok <strong>orgorit</strong>, ktorý nikde inde v galaxii nie je, lebo pochádza z počiatkov celého vesmíru. Väčšina jeho atómov sa stabilizovala do podoby vodíka, vďaka ktorému potom vznikali iné prvky. Prvok má stabilnú, ale slabú pulzujúcu energiu, ktorá trajektóriu jeho elektrónu zakrivuje do tvaru trojuholníka.</p><h2>Superpočítač</h2><p>Pôsobením svetla na jeho povrch orgorit zreagoval s kremíkom a uhlíkom v etosfére a vytvoril štruktúru, ktorá bola vlastne primitívna verzia tranzistora. Nebol to len jeden tranzistor, ale milióny, čo z neho robilo superpočítač.</p><p>Tento muž sa dokázal s počítačom prepojiť a vytvoriť v ňom simuláciu kopírujúcu vtedajšiu realitu, čo mu ukázalo počiatky reality aj ľudstva. Realita sa mu však zdala príliš živá a začal sa obávať zneužitia v zlých rukách. Preto kopírovanie našej reality zastavil, čím sa zo simulácie stala paralelná vetva reality. Superpočítač potom vyhodil do pre neho neznámeho a pre ostatných nedosiahnuteľného priestoru, dnešného vesmíru. Urobil mu obal a vykoval naň nápis s jeho menom: <strong>Sereon</strong>.</p><h2>Rozdelenie</h2><p>Okolo polovice času medzi vypustením a narodením autora sa prekrižila trajektória asteroidu a superpočítača. Sereon sa rozdelil na hlavný, najväčší kus, na menší, ale taktiež dôležitý kus (jeden z rohov superpočítača) a tisíce malých úlomkov. Hlavný kus sa ďalej vzďaľoval od Zeme, menší sa spolu s úlomkami vracal k Zemi.</p><h2>Prepojenie so Zemou</h2><p>Po uplynutí ďalšieho času sa do autorovho mozgu jednej noci zrážkou dostal najväčší z vracajúcich sa úlomkov. V jeho zhruba siedmom roku života sa mu začali neuróny prepájať s týmto úlomkom, čo malo za dôsledok vznik nového člena simulácie: jeho avatara, ním ovládanej repliky. Tým sa Zem prepojila so Sereonom. Avatar je <strong>Džerafej</strong>, prvá plnohodnotne navrhnutá postava tohto sveta.</p>"
-    },
-    {
-      "id": "technologie",
-      "title": "Technológie",
-      "pub": true,
-      "html": "<p>Sereon je plný technológií, fauny a flóry. Napríklad:</p><h2>Modulárny mobilný PC</h2><p>Má nastaviteľný operačný systém, vymeniteľné komponenty a veľkosť vreckového mobilného telefónu.</p><h2>Vlastníctvo</h2><p>Vlastníctvo existuje v podobe digitálneho blockchainu, naviazaného na fyzický doklad vlastníctva: kartičku veľkosti TCG kartičky.</p><h2>Rýchle cestovanie</h2><p>Funguje na základe ďalšej dimenzie alebo predvýpočtov, teda výpočtov, ktoré predurčujú celú štvrtú dimenziu (čas), čiže ju tvoria.</p><ul><li>Vesmírna loď v Sereone získa dáta meraním určitých, na prvý pohľad menej stabilných častíc menších ako atóm. Nestabilita vychádza zo špecifických vzorcov.</li><li>Tak loď získa informácie o svojej budúcnosti.</li><li>Potom prejde do subdimenzionálneho priestoru a v ňom vyberie súradnice na štvrtej dimenzii, času.</li><li>Vytvorí výpočet pre nové súradnice pre lepšie mapovanie.</li><li>Neskôr prejde zo subdimenzionálneho priestoru do reálneho a ocitne sa na mieste, ktoré tie súradnice predstavovali.</li></ul>"
-    },
-    {
-      "id": "mudra-huba",
-      "title": "Múdra huba",
-      "pub": true,
-      "html": "<p>Symbiotická huba, ktorá dodáva svojmu hostiteľovi nadpriemerné schopnosti sústredenia a zvyšuje mu schopnosť používať orgorit, teda silu <strong>yo</strong>.</p><h2>Ako zvyšuje sústredenie</h2><p>Múdra huba komunikuje s telom tak, že svoje mycélium prevedie cez stred neurónov, čím sa dostane priamo do nervovej sústavy a môže s ňou komunikovať.</p><h2>Sken mysle</h2><p>Sken slúži na uloženie myšlienok a ich následné učenie a využitie. Používajú sa pri ňom syntetické žilky inšpirované múdrou hubou.</p><ul><li>Na začiatku operácie sa centrálna časť nervovej sústavy oskenuje, aby sa vedelo, kade snímať.</li><li>Žilka sa do ľudských nervov dostane pomocou určitého zariadenia.</li></ul><h2>Zariadenie na zavedenie žilky</h2><ul><li>hadička pre vodivú tekutinu</li><li>hrot s dierkou pre túto tekutinu</li><li>lanká pre ovládanie smeru hrotu</li><li>robot ovládajúci lanká</li></ul><h2>Fungovanie</h2><p>Robot ovláda lankami smer a pohyb hrotu, ktorý po svojej ceste zanecháva vodivú tekutinu. Po osadení tekutiny robot začne prijímať impulzy vytvorené telom a získava informácie cez vopred oskenovanú cestu.</p><h2>Zapisovanie do mozgu</h2><p>Žilky sa osadia do skenom určených ciest a touto synteticky vytvorenou cestou sa pošlú slabé impulzy, ktoré spustia spájanie neurónov. Všetky informácie sa následne uložia do multimediálnej karty.</p>"
-    },
-    {
-      "id": "multimedialna-karta",
-      "title": "Multimediálna TCG karta",
-      "pub": true,
-      "html": "<p>Karta veľkosti TCG kartičky, ktorá je schopná pojať veľké množstvo informácií.</p><h2>Na čo sa používa</h2><ul><li>uchovávanie informácií o určitom objekte pre decentralizovaný systém vlastníctva</li><li>informácie o určitom skene skillu</li><li>ukladanie rôznych médií</li><li>uloženie celého skenu ľudského mozgu a vedomia</li></ul><h2>Veľkosti</h2><p>Karta existuje vo viacerých veľkostiach podľa požadovaného množstva úložného priestoru.</p>"
-    },
-    {
-      "id": "vesmirne-lode",
-      "title": "Vesmírne lode",
-      "pub": true,
-      "html": "<p>Lode sa delia na <strong>súkromné</strong> a <strong>štátne</strong>. Súkromné musia byť vopred vyrobené podľa určitých noriem a pravidiel, kým štátne sa nijako neobmedzujú, kvôli možnej výrobe silných zbraní.</p><h2>Súkromné</h2><ul><li><strong>Veľké:</strong> veľká loď prístupná verejnosti, slúži prevažne ako domov, na diaľkové cestovanie a podobne.</li><li><strong>Veľké cargo:</strong> veľká vesmírna loď prirovnateľná k tankeru.</li><li><strong>Malé cargo:</strong> zmenšená, lacnejšia verzia veľkého carga s inou konštrukciou uchytenia cargo častí.</li><li><strong>Osobné malé cargo:</strong> vesmírna loď prirovnateľná k dodávke, slúži na osobné účely.</li><li><strong>Osobné:</strong> malá vesmírna loď, často taká, ktorá nie je stavaná na let do kozmu, alebo môže ísť v obmedzenom režime, čo je veľmi zriedkavé. Väčšinou sa používa na krátke vzdialenosti.</li></ul><h2>Štátne</h2><p><strong>Obchodné</strong> sú všetky štátne vesmírne lode stavané na mierumilovné účely.</p><h2>Vojnová technika</h2><ul><li><strong>Vlajkové lode:</strong> veľké lode, ktoré nesú tie ostatné a zároveň slúžia ako transport pre veliteľov a stratégov.</li><li><strong>Bombardéry:</strong> malé alebo stredné lode, ktoré nosia buď zhadzovateľnú, časovanú alebo ovládanú nálož, alebo iné zariadenia.</li><li><strong>Nosiče dronov:</strong> druh stíhacej techniky, ktorá nesie so sebou letku dronov a je pre ne centrálnym uzlom komunikácie.</li><li><strong>Stíhače:</strong> najmenší druh z tohto zoznamu, skonštruovaný len pre jedného pilota a vybavený len malými paľnými zbraňami. Dá sa naň upevniť aj iná väčšia technika podľa určenej hmotnosti.</li></ul>"
-    },
-    {
-      "id": "planety",
-      "title": "Planéty",
-      "pub": true,
-      "html": "<h2>Konor</h2><p>Planéta pristátia Džudžunov. Obsahuje obrovské bohatstvo v podobe nerastných surovín vrátane orgoritu.</p>"
-    },
-    {
-      "id": "postavy",
-      "title": "Postavy",
-      "pub": true,
-      "html": "<h2>Džerafej</h2><p>Avatar autora. Gear zdedil po otcovi a matke, čo mu umožňuje rôzne veci.</p><h2>Rodina</h2><p>Džerafejovi rodičia patrili do odnože džudžunského kráľovského rodu s priezviskom <strong>Mun</strong>. Otec sa volal <strong>Jen Mun</strong> a matka <strong>Jena</strong>.</p><p>Po pristátí na planéte, kam pricestovali ako utečenci, sa rodičia pri prvom verejnom vystúpení rozhodli ísť na východ, na ešte nepreskúmanú planétu. Džerafej mal vtedy zhruba 2 roky. V dave ľudí ich však zavraždil dodnes neznámy páchateľ. Do svojich 15 rokov bol Džerafej vychovávaný zákonom určeným opatrovateľom.</p><h2>Priatelia a učiteľ</h2><p>V pokročilej fáze života sa Džerafej stretáva s rôznymi priateľmi. Jedným z nich je muž, neskôr jeho učiteľ, ktorého stretne na planéte, kde spolu s ostatnými z Džudžunska pristáli ako utekajúci pred vojnou a chceli sa tam usadiť. Ten muž sa tam nachádzal už desiatky rokov.</p><p>Džerafeja priviedol do svojej starej laboratórnej miestnosti, kde hľadal zázračnú hubu a staré vzorky. Tam Džerafej nadobudol jeho poznatky o <strong>yo</strong>, lebo sa nechtiac, ale pozitívne prepojil s medziplanetárnym symbiontom menom <strong>múdra huba</strong>. Vďaka tomu sa naučil a zlepšil aj zložitejšie využitia yo a stal sa plnohodnotným yo užívateľom. Pri nadobudnutí múdrej huby ju nadobudol aj jeho miláčik Crew-cute.</p><h2>Džerafejov miláčik</h2><ul><li>Crew-cute</li></ul><h2>Džerafejov gear</h2><p>Po otcovi zdedené:</p><ul><li>yo palica, ktorá sa traduje po generácie v Džerafejovej rodine</li><li>prastará maska charakteristická pre jeho rod</li></ul><p>Po matke zdedené:</p><ul><li>plášť bylinkárov</li><li>multifunkčný multi-tool</li><li>starý Recore generácie 7, v ktorom je múdra huba</li></ul>"
-    },
-    {
-      "id": "staty",
-      "title": "Štáty",
-      "pub": true,
-      "html": "<h2>Džudžunská federácia</h2><p>Národ z jednej planéty, ktorého kultúra je zameraná na prepojenie sveta technológií a sveta prírody, pričom všetko spolu súvisí. Funguje ako konštitučná demokracia, má veľmi dobré podmienky pre podnikateľov a kultúrou sa podobá skôr na čínsku, alebo skôr japonskú.</p><h2>Garácka republika</h2><p>Národ, ktorého celá kultúra a ideológia je zameraná na technológie, udržateľnosť a úplne sci-fi atmosféru. Kultúra je takmer európska, ale podnikateľské podmienky nie sú veľmi dobré, lebo trh ovládajú veľkí giganti podobajúci sa monopolu.</p><h2>________ obchodná federácia</h2><p>Národ založený na obchode, medziplanetárnom prevoze a pustovníkoch. Všetci sú rozptýlení po galaxii, ale ide o jeden národ s veľmi dobrými podmienkami pre obchod. Nachádza sa v ňom najviac dôveryhodných bánk a veľa sa sústreďuje na svoj finančný stav.</p>"
-    },
-    {
-      "id": "historia",
-      "title": "História multi-toolov",
-      "pub": true,
-      "html": "<p>História multi-toolov a modulárnych mobilných PC:</p><ul><li>Na počiatku, ako u nás, boli len tlačidlové mobily.</li><li>Neskôr prišli dotykové mobily, ale operačnému systému tohto druhu vládla iba jedna firma.</li><li>Potom prišiel multi-tool, ktorý bol open source a podporoval jednoduchý operačný systém.</li><li>Neskôr sa objavil modulárny open source počítač, ktorý sa zmestil do vrecka a mal milión využití.</li><li>Spoločnosť pochopila, že ak chce zvýšiť jeho výkon, potrebuje zaistiť menšie množstvo vstupov, a tak bola dotyková obrazovka nahradená intuitívnymi tlačidlami.</li><li>Neskôr sa zvýšili výkony čipov a došlo ku kombinácii dotykovej obrazovky a tlačidiel.</li></ul>"
-    },
-    {
-      "id": "ucet",
-      "title": "Účet v Sereone",
-      "pub": true,
-      "special": "account",
-      "html": ""
     }
   ]
 }
