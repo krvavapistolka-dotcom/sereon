@@ -73,6 +73,13 @@
       "title": "História multi-toolov",
       "pub": true,
       "html": "<p>História multi-toolov a modulárnych mobilných PC:</p><ul><li>Na počiatku, ako u nás, boli len tlačidlové mobily.</li><li>Neskôr prišli dotykové mobily, ale operačnému systému tohto druhu vládla iba jedna firma.</li><li>Potom prišiel multi-tool, ktorý bol open source a podporoval jednoduchý operačný systém.</li><li>Neskôr sa objavil modulárny open source počítač, ktorý sa zmestil do vrecka a mal milión využití.</li><li>Spoločnosť pochopila, že ak chce zvýšiť jeho výkon, potrebuje zaistiť menšie množstvo vstupov, a tak bola dotyková obrazovka nahradená intuitívnymi tlačidlami.</li><li>Neskôr sa zvýšili výkony čipov a došlo ku kombinácii dotykovej obrazovky a tlačidiel.</li></ul>"
+    },
+    {
+      "id": "ucet",
+      "title": "Účet v Sereone",
+      "pub": true,
+      "special": "account",
+      "html": ""
     }
   ]
 }

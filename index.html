@@ -92,7 +92,37 @@ dialog{background:#0A1C30;color:var(--tx);border:3px solid var(--ink);border-rad
 dialog::backdrop{background:rgba(2,7,12,.8)}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#12301E;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:10px 18px;border-radius:6px;display:none;z-index:50;max-width:90vw}
 @media(prefers-reduced-motion:reduce){button,.btn{transition:none}.orb{transition:none}}
-</style>
+
+/* tech + vector blend */
+section.card,aside.card{border-width:2px;background-image:linear-gradient(rgba(111,166,219,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(111,166,219,.045) 1px,transparent 1px),linear-gradient(155deg,rgba(7,22,40,.95),rgba(11,32,22,.95));background-size:30px 30px,30px 30px,auto;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 22px 44px rgba(0,0,0,.45),7px 7px 0 var(--moss2)}
+aside.card{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 22px 44px rgba(0,0,0,.45),7px 7px 0 var(--blue)}
+header{box-shadow:0 8px 24px rgba(0,0,0,.4)}
+button,.btn{border-width:2px;background-image:linear-gradient(rgba(255,255,255,.12),transparent 55%)}
+.acc-rib{display:flex;gap:12px;align-items:center;padding:12px 16px;margin:6px 0 20px;border:2px solid var(--or);border-left-width:8px;border-radius:6px;background:rgba(255,106,19,.1)}
+.acc-rib b{color:var(--or2)}
+.acc-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:24px;align-items:start}
+@media(max-width:760px){.acc-wrap{grid-template-columns:1fr}}
+.acc-box{border:1.5px solid rgba(111,166,219,.35);border-radius:8px;background:rgba(5,14,21,.55);padding:16px 18px;margin-bottom:14px}
+.acc-box h3{margin:0 0 10px;font:700 13px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.acc-top{display:flex;gap:14px;align-items:center}
+.acc-av{width:56px;height:56px;border-radius:50%;border:2px solid var(--ink);background:linear-gradient(135deg,var(--blue),var(--moss2))}
+.sk{height:10px;border-radius:5px;background:rgba(140,163,180,.22);margin:8px 0}
+.acc-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.acc-tile{border:1.5px solid rgba(62,122,76,.5);border-radius:8px;padding:12px;background:rgba(14,38,24,.5)}
+.acc-tile strong{display:block;font-size:22px;color:var(--mut)!important}
+.idc{position:relative;aspect-ratio:85.6/54;border-radius:14px;border:2px solid var(--ink);overflow:hidden;color:#EAF1F6;background:linear-gradient(135deg,#0E2B4A 0%,#0F3A3A 55%,#173F28 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 34px rgba(0,0,0,.55),6px 6px 0 var(--ink);padding:12px 14px;font-size:11px;line-height:1.25}
+.idc::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(120deg,rgba(255,255,255,.04) 0 2px,transparent 2px 9px);pointer-events:none}
+.idc-top{display:flex;justify-content:space-between;align-items:center;font-weight:700;letter-spacing:.08em;font-size:10px;border-bottom:2px solid var(--or);padding-bottom:5px}
+.idc-top i{color:var(--or2);font-style:normal}
+.idc-main{display:grid;grid-template-columns:30% 1fr;gap:10px;margin-top:9px}
+.idc-ph{aspect-ratio:3/4;border:2px solid var(--ink);border-radius:6px;background:#0A1C30;display:grid;place-items:end center;overflow:hidden}
+.idc dl{margin:0;display:grid;gap:4px}
+.idc dt{font-size:8px;letter-spacing:.1em;color:#9DB6C8;text-transform:uppercase}
+.idc dd{margin:0;font-weight:700;font-size:12px}
+.idc-chip{position:absolute;right:14px;top:46px;width:30px;height:23px;border-radius:5px;border:2px solid var(--ink);background:linear-gradient(135deg,#FFB070,#FF6A13)}
+.idc-mrz{position:absolute;left:0;right:0;bottom:0;padding:5px 12px;background:rgba(3,8,13,.55);font:600 9px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:#9DB6C8;overflow:hidden;white-space:nowrap}
+.idc-cap{margin-top:10px;font-size:13px;color:var(--mut)}
+.lockitem{display:block;padding:9px 12px;margin:3px 0;border-radius:5px;border:1.5px dashed rgba(140,163,180,.4);color:var(--mut);cursor:not-allowed;opacity:.8;user-select:none}.lockitem small{margin-left:6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--warn)}</style>
 </head>
 <body>
 <div id="bgfx" aria-hidden="true"><div class="glow"></div><div class="dots"></div></div>
@@ -353,11 +383,18 @@ const DEFAULT={
       "title": "História multi-toolov",
       "pub": true,
       "html": "<p>História multi-toolov a modulárnych mobilných PC:</p><ul><li>Na počiatku, ako u nás, boli len tlačidlové mobily.</li><li>Neskôr prišli dotykové mobily, ale operačnému systému tohto druhu vládla iba jedna firma.</li><li>Potom prišiel multi-tool, ktorý bol open source a podporoval jednoduchý operačný systém.</li><li>Neskôr sa objavil modulárny open source počítač, ktorý sa zmestil do vrecka a mal milión využití.</li><li>Spoločnosť pochopila, že ak chce zvýšiť jeho výkon, potrebuje zaistiť menšie množstvo vstupov, a tak bola dotyková obrazovka nahradená intuitívnymi tlačidlami.</li><li>Neskôr sa zvýšili výkony čipov a došlo ku kombinácii dotykovej obrazovky a tlačidiel.</li></ul>"
+    },
+    {
+      "id": "ucet",
+      "title": "Účet v Sereone",
+      "pub": true,
+      "special": "account",
+      "html": ""
     }
   ]
 };
 const PRISTINE=JSON.stringify(DEFAULT);
-let pubData=null, data=JSON.parse(PRISTINE), pubSource='vstavaná kópia (content.json sa nenašiel)', token=null, admin=false, dirty=false, privOK=false;
+let lockedList=[], pubData=null, data=JSON.parse(PRISTINE), pubSource='vstavaná kópia (content.json sa nenašiel)', token=null, admin=false, dirty=false, privOK=false;
 try{token=sessionStorage.getItem('sereon_token')}catch(e){}
 
 const $=s=>document.querySelector(s);
@@ -415,13 +452,22 @@ const curId=()=>decodeURIComponent(location.hash.replace(/^#\/?/,''));
 const curPage=()=>{const v=vis(); return v.find(p=>p.id===curId())||v[0]||null};
 function publicData(){
   return {siteTitle:data.siteTitle,tagline:data.tagline,
-    pages:data.pages.filter(pageVisible).map(p=>({id:p.id,title:p.title,pub:true,html:clean(p.html)}))};
+    pages:data.pages.filter(pageVisible).map(p=>Object.assign({id:p.id,title:p.title,pub:true,html:clean(p.html)},p.special?{special:p.special}:{}))};
 }
 
 /* drawing */
+function menuHtml(v,cp){
+  const items=v.map(p=>({p}));
+  if(!admin){ const ids=new Set(v.map(p=>p.id));
+    lockedList.filter(l=>l&&l.id&&!ids.has(l.id)).slice().sort((a,b)=>(a.pos||0)-(b.pos||0)).forEach(l=>items.splice(Math.min(l.pos||0,items.length),0,{l})) }
+  if(!items.length) return '<a>Zatiaľ nič</a>';
+  return items.map(it=>it.l?`<span class="lockitem" role="link" aria-disabled="true" title="Zatiaľ zamknuté">🔒 ${esc(it.l.title||'')} <small>zamknuté</small></span>`
+    :`<a href="#/${encodeURIComponent(it.p.id)}" class="${cp&&it.p.id===cp.id?'on':''}">${esc(it.p.title)}${admin&&!pageVisible(it.p)?'<span class="lk">🔒 skryté</span>':''}</a>`).join('');
+}
+function visibilityData(){ return {hidden:data.pages.map((p,i)=>({id:p.id,title:p.title,pos:i,vis:pageVisible(p)})).filter(x=>!x.vis).map(x=>({id:x.id,title:x.title,pos:x.pos}))} }
 function drawMenu(){
   const cp=curPage(), v=vis();
-  $('#menu').innerHTML=v.length?v.map(p=>`<a href="#/${encodeURIComponent(p.id)}" class="${cp&&p.id===cp.id?'on':''}">${esc(p.title)}${admin&&!pageVisible(p)?'<span class="lk">🔒 skryté</span>':''}</a>`).join(''):'<a>Zatiaľ nič</a>';
+  $('#menu').innerHTML=menuHtml(v,cp);
   $('#pageName').innerHTML=cp?'<b>'+esc(cp.title)+'</b>':'';
   if(document.activeElement!==$('#siteTitle')) $('#siteTitle').textContent=data.siteTitle||'Sereon';
   document.title=data.siteTitle||'Sereon';
@@ -435,7 +481,18 @@ function drawView(){
   if(!p){ v.innerHTML='<h1>Sereon</h1><p>Zatiaľ tu nie je zverejnený žiadny obsah.</p>'; drawMenu(); updatePageBtn(); applyEdit(); return }
   const first=p===vis()[0];
   v.innerHTML='<div class="hero">'+HERO+'<i class="orb"></i></div><div class="pad">'+(admin?`<p class="hint">Režim úprav: klikni do nadpisu alebo textu a píš. </p><div class="row" style="margin:0 0 16px"><span class="badge ${p.pub?'':'off'}">${p.pub?'Verejná podstránka':'Skrytá podstránka'}</span><button id="togPage2">${p.pub?'Skryť pred návštevníkmi':'Zverejniť pre návštevníkov'}</button></div>`:'')
-   +`<h1 id="vTitle"></h1>${first?'<p class="tag" id="vTag"></p>':''}<div id="vBody">${clean(p.html)}</div></div>`;
+   +`<h1 id="vTitle"></h1>${first?'<p class="tag" id="vTag"></p>':''}${p.special==='account'?`<div id="vBody" data-special="1"><div class="acc-rib"><b>Pripravuje sa.</b><span>Účet v Sereone sa ešte len robí. Toto je zatiaľ iba rozloženie a dizajn karty.</span></div>
+<div class="acc-wrap"><div>
+<div class="acc-box"><h3>Profil</h3><div class="acc-top"><div class="acc-av"></div><div style="flex:1"><div class="sk" style="width:55%"></div><div class="sk" style="width:35%"></div></div></div></div>
+<div class="acc-box"><h3>Prehľad</h3><div class="acc-tiles"><div class="acc-tile">Majetok<strong>–</strong></div><div class="acc-tile">Karty<strong>–</strong></div><div class="acc-tile">Aktivita<strong>–</strong></div></div></div>
+<div class="acc-box"><h3>Posledné záznamy</h3><div class="sk" style="width:90%"></div><div class="sk" style="width:70%"></div><div class="sk" style="width:80%"></div></div>
+</div><div>
+<div class="idc"><div class="idc-top"><span>SEREON</span><i>IDENTIFIKAČNÁ KARTA</i></div>
+<div class="idc-main"><div class="idc-ph"><svg viewBox="0 0 60 80" width="100%" aria-hidden="true"><circle cx="30" cy="30" r="13" fill="#2A5C92"/><path d="M4 80 Q30 40 56 80Z" fill="#2A5C92"/></svg></div>
+<dl><div><dt>Priezvisko</dt><dd>Mun</dd></div><div><dt>Meno</dt><dd>Džerafej</dd></div><div><dt>Číslo karty</dt><dd>SR 000 000 000</dd></div><div><dt>Platná do</dt><dd>00.00.0000</dd></div></dl></div>
+<div class="idc-chip"></div><div class="idc-mrz">ID&lt;SER&lt;MUN&lt;&lt;DZERAFEJ&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div></div>
+<p class="idc-cap">Ukážka dizajnu karty. Je zjednodušená podľa občianskeho preukazu a má veľkosť TCG karty.</p>
+</div></div></div>`:`<div id="vBody">${clean(p.html)}</div>`}</div>`;
   $('#vTitle').textContent=p.title;
   if(first) $('#vTag').textContent=data.tagline||'';
   drawMenu(); updatePageBtn(); applyEdit(); bindHero();
@@ -444,7 +501,7 @@ function drawView(){
 function applyEdit(){
   document.body.classList.toggle('ed',admin);
   const set=(el,on)=>{ if(el){ if(on) el.setAttribute('contenteditable','true'); else el.removeAttribute('contenteditable') } };
-  set($('#vTitle'),admin); set($('#vTag'),admin); set($('#vBody'),admin); set($('#siteTitle'),admin);
+  set($('#vTitle'),admin); set($('#vTag'),admin); set($('#vBody'),admin&&!($('#vBody')||{dataset:{}}).dataset.special); set($('#siteTitle'),admin);
 }
 
 /* working copy: survives an accidental refresh */
@@ -645,6 +702,7 @@ $('#publish').onclick=async()=>{
     try{localStorage.setItem('sereon_full',JSON.stringify(data))}catch(e){}
     const pd=publicData();
     await putFile(CFG.repo,CFG.file,pd,'Publikovaný obsah (režim správcu)');
+    await putFile(CFG.repo,'visibility.json',visibilityData(),'Zoznam skrytých podstránok (režim správcu)');
     // overenie: prečítať späť, čo je v repozitári
     let n=pd.pages.length;
     try{ const c=await gh(`/repos/${CFG.owner}/${CFG.repo}/contents/${CFG.file}`); if(c.ok){ n=JSON.parse(b64dec((await c.json()).content)).pages.length } }catch(e){}
@@ -668,6 +726,7 @@ function updateSrc(){ const s=$('#srcStatus'); if(s) s.textContent='Verejný obs
 /* start */
 async function loadPublic(){
   try{const r=await fetch(CFG.file+'?'+Date.now()); if(r.ok){ data=await r.json(); pubSource='GitHub content.json' } else { data=JSON.parse(PRISTINE); pubSource='vstavaná kópia (content.json sa nenašiel, HTTP '+r.status+')' }}catch(e){ data=JSON.parse(PRISTINE); pubSource='vstavaná kópia (content.json sa nepodarilo načítať)' }
+  try{const rv=await fetch('visibility.json?'+Date.now()); if(rv.ok){ lockedList=(await rv.json()).hidden||[] }}catch(e){}
   normalize(data); pubData=JSON.parse(JSON.stringify(data)); updateSrc();
 }
 (async()=>{
