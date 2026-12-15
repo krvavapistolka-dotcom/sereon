@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071828">
 <title>Sereon</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#03080D;--bg:#040B11;--navy:#0A1C30;--blue:#16375B;--blue2:#6FA6DB;--moss:#17301F;--moss2:#2E5B38;--moss3:#3E7A4C;--or:#FF6A13;--or2:#FF9A4D;--tx:#D6E2EA;--mut:#8CA3B4;--line:#03080D;--warn:#FF8F7A;
 --head:'Archivo Black','Arial Black',Impact,system-ui,sans-serif;--body:'Source Sans 3','Segoe UI',system-ui,-apple-system,Roboto,sans-serif}
@@ -122,7 +122,12 @@ button,.btn{border-width:2px;background-image:linear-gradient(rgba(255,255,255,.
 .idc-chip{position:absolute;right:14px;top:46px;width:30px;height:23px;border-radius:5px;border:2px solid var(--ink);background:linear-gradient(135deg,#FFB070,#FF6A13)}
 .idc-mrz{position:absolute;left:0;right:0;bottom:0;padding:5px 12px;background:rgba(3,8,13,.55);font:600 9px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:#9DB6C8;overflow:hidden;white-space:nowrap}
 .idc-cap{margin-top:10px;font-size:13px;color:var(--mut)}
-.lockitem{display:block;padding:9px 12px;margin:3px 0;border-radius:5px;border:1.5px dashed rgba(140,163,180,.4);color:var(--mut);cursor:not-allowed;opacity:.8;user-select:none}.lockitem small{margin-left:6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--warn)}#menu{max-height:calc(100vh - 78px - var(--abh,0px) - 14px);overflow-y:auto;overscroll-behavior:contain}</style>
+.lockitem{display:block;padding:9px 12px;margin:3px 0;border-radius:5px;border:1.5px dashed rgba(140,163,180,.4);color:var(--mut);cursor:not-allowed;opacity:.8;user-select:none}.lockitem small{margin-left:6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--warn)}#menu{max-height:calc(100vh - 78px - var(--abh,0px) - 14px);overflow-y:auto;overscroll-behavior:contain}.scene{height:100%}.env{position:absolute;z-index:6;left:8px;top:8px;display:flex;gap:6px}.env button{font-size:12px;padding:4px 10px;box-shadow:2px 2px 0 var(--ink)}.is3d>.scene{visibility:hidden}.lite #bgfx .glow,.lite #bgfx .dots,.lite .hero::before,.lite .hero::after,.lite .orb,.lite .env{display:none}
+.lite #bgfx{background:linear-gradient(135deg,#08182a,#0b2016)}
+.lite section.card{background-image:none;box-shadow:5px 5px 0 var(--moss2)}.lite aside.card{background-image:none;box-shadow:5px 5px 0 var(--blue)}
+.lite header{box-shadow:none}.lite button,.lite .btn{background-image:none;transition:none}
+.lite #view h1{text-shadow:2px 2px 0 var(--ink)}.lite .hero{height:clamp(130px,34vw,200px)}
+</style>
 </head>
 <body>
 <div id="bgfx" aria-hidden="true"><div class="glow"></div><div class="dots"></div></div>
@@ -149,6 +154,7 @@ button,.btn{border-width:2px;background-image:linear-gradient(rgba(255,255,255,.
 
 <footer>
   <span>Sereon · fanúšikovský svet</span>
+  <button id="liteBtn" title="Úsporný režim pre slabšie zariadenia"></button>
   <button id="adminBtn">Správca</button>
 </footer>
 
@@ -244,6 +250,8 @@ const HERO=`<svg viewBox="0 0 900 260" preserveAspectRatio="xMidYMid slice" role
 var PTR={has:false,x:0,y:0};
 let HS=null,raf2=0,lastT=0,LX=null,LY=null,RM=false;
 try{RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){}
+var LITE=(function(){try{var q=location.search.match(/lite=([01])/),o=q?q[1]:localStorage.getItem('sereon_lite');if(o==='1')return true;if(o==='0')return false;var c=navigator.connection||{},cores=navigator.hardwareConcurrency||8,mem=navigator.deviceMemory||8,small=matchMedia('(pointer:coarse)').matches||innerWidth<=900;return !!(c.saveData||/2g/.test(c.effectiveType||'')||((cores<=4||mem<=4)&&small))}catch(e){return false}})();
+if(LITE){RM=true;document.documentElement.classList.add('lite')}
 try{(function(){
   var fx=document.getElementById('bgfx');
   var tx=innerWidth*.72,ty=innerHeight*.22,x=tx,y=ty,raf=0;
@@ -257,6 +265,128 @@ try{(function(){
   document.documentElement.addEventListener('mouseleave',function(){PTR.has=false;kickHero()});
   set();
 })()}catch(e){}
+let ENV='hory';try{ENV=sessionStorage.getItem('sereon_env2')||'hory'}catch(e){}
+const NS='font-family="Archivo Black,Impact,sans-serif" font-size="80" stroke="#03080D" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" text-anchor="middle"';
+function letters(fill,moss){let s='',w='SEREON',gs=['#2F6B3E','#3B8548','#44904F','#245633'];
+ for(let i=0;i<6;i++){const x=255+i*70;let b='';
+  if(moss)for(let k=0;k<16;k++){const bx=x-26+Math.random()*52,by=124+Math.random()*68;b+=`<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${(3+Math.random()*5).toFixed(1)}" fill="${gs[k%4]}" opacity=".9"/>`}
+  s+=`<g class="tr" data-x="${x}" data-y="192" data-k="1.3"><text x="${x}" y="190" ${NS} fill="${fill}">${w[i]}</text>${b}</g>`}
+ if(moss)for(let k=0;k<64;k++){const x=238+k*6.9,h=10+Math.random()*16,l=Math.random()*6-3;
+  s+=`<path class="gr" data-x="${x.toFixed(1)}" data-y="194" d="M${x-3.5},194 Q${x-2},${194-h*.6} ${x+l},${194-h} Q${x+2},${194-h*.6} ${x+3.5},194Z" fill="${gs[k%4]}" stroke="#03080D" stroke-width="1.4"/>`}
+ return s}
+const GRAIN='<filter id="gn"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter><rect width="900" height="260" filter="url(#gn)" opacity=".13" style="mix-blend-mode:overlay;pointer-events:none"/>';
+const INSET='<g transform="translate(792,12) rotate(3)"><rect width="94" height="50" fill="#F6E7C8" stroke="#03080D" stroke-width="3"/><rect width="94" height="50" fill="url(#ht)" opacity=".25"/><text x="47" y="33" text-anchor="middle" font-family="Archivo Black,Impact,sans-serif" font-size="18" fill="#FF6A13" stroke="#03080D" stroke-width="1" paint-order="stroke">OBJAV!</text></g>';
+const MISPRINT='<g transform="translate(18,0)" fill="none" stroke-width="3" style="mix-blend-mode:screen"><polygon points="650,48 704,140 596,140" transform="translate(4,1)" stroke="#19E3E3" opacity=".6"/><polygon points="650,48 704,140 596,140" transform="translate(-4,-1)" stroke="#FF2D95" opacity=".6"/></g>';
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const GL={S:[[[1,.12],[.2,0],[0,.22],[.2,.45],[.8,.55],[1,.8],[.8,1],[0,.88]]],E:[[[1,0],[0,0],[0,1],[1,1]],[[0,.5],[.8,.5]]],R:[[[0,1],[0,0],[.8,0],[1,.25],[.8,.5],[0,.5]],[[.5,.5],[1,1]]],O:[[[.5,0],[.9,.15],[1,.5],[.9,.85],[.5,1],[.1,.85],[0,.5],[.1,.15],[.5,0]]],N:[[[0,1],[0,0],[1,1],[1,0]]]};
+function stone(x,y,r,R,pal){let p='',h='';const n=7,hx=x-r*.22,hy=y-r*.28;
+ for(let i=0;i<n;i++){const a=i/n*6.283+R()*.4,rr=r*(.75+R()*.35),px=x+Math.cos(a)*rr,py=y+Math.sin(a)*rr*.9;p+=px.toFixed(1)+','+py.toFixed(1)+' ';h+=(hx+(px-x)*.5).toFixed(1)+','+(hy+(py-y)*.5).toFixed(1)+' '}
+ return `<ellipse cx="${x+2}" cy="${(y+r*.85).toFixed(1)}" rx="${(r*1.05).toFixed(1)}" ry="${(r*.4).toFixed(1)}" fill="#000" opacity=".35"/><polygon points="${p}" fill="${pal[Math.floor(R()*pal.length)]}" stroke="#03080D" stroke-width="2" stroke-linejoin="round"/><polygon points="${h}" fill="#fff" opacity=".2"/>`}
+function stones(pal,R){let s='',fr='';'SEREON'.split('').forEach((ch,i)=>{const x0=104+i*128,y0=70;
+ GL[ch].forEach(pl=>{for(let k=0;k<pl.length-1;k++){const a=pl[k],b=pl[k+1],dx=(b[0]-a[0])*76,dy=(b[1]-a[1])*118,len=Math.hypot(dx,dy),m=Math.max(1,Math.round(len/15));
+  for(let j=0;j<=m;j++){const u=j/m,x=x0+(a[0]+(b[0]-a[0])*u)*76,y=y0+(a[1]+(b[1]-a[1])*u)*118,r=8+R()*3.5;s+=stone(x,y,r,R,pal);
+   if(j%2==0){const bx=x+R()*8-4,by=y+r*.85;fr+=`<path class="gr" data-x="${bx.toFixed(1)}" data-y="${by.toFixed(1)}" d="M${bx-3},${by} Q${bx-2},${by-8} ${bx+1},${by-13} Q${bx+2},${by-7} ${bx+3},${by}Z" fill="#3B8548" stroke="#03080D" stroke-width=".8"/>`}}}})});return s+fr}
+function blades(n,R,cols,y1,y2){const a=[];for(let i=0;i<n;i++)a.push([R()*900,y1+R()*(y2-y1),12+R()*16,R()*6-3,cols[Math.floor(R()*cols.length)]]);a.sort((p,q)=>p[1]-q[1]);
+ return a.map(b=>{const x=b[0].toFixed(1),y=b[1].toFixed(1),h=b[2],l=b[3];return `<path class="gr" data-x="${x}" data-y="${y}" d="M${x-3.4},${y} Q${(x-2)},${(y-h*.6).toFixed(1)} ${(+x+l).toFixed(1)},${(y-h).toFixed(1)} Q${(+x+2)},${(y-h*.6).toFixed(1)} ${(+x+3.4)},${y}Z" fill="${b[4]}" stroke="#03080D" stroke-width=".8"/>`}).join('')}
+const DEFS2='<filter id="rk"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter><filter id="bl"><feGaussianBlur stdDeviation="1.4"/></filter><radialGradient id="sh" cx=".3" cy=".25" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="vg" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>';
+const VIG='<rect width="900" height="260" fill="url(#vg)" style="pointer-events:none"/>';
+const SV='<svg viewBox="0 0 900 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Pohlad zhora: kamenne bloky s nápisom SEREON" xmlns="http://www.w3.org/2000/svg">';
+const DEFS='<pattern id="ht" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="4.5" cy="4.5" r="1.7" fill="#03080D" opacity=".5"/></pattern><radialGradient id="hg"><stop offset="0" stop-color="#FFB070"/><stop offset=".45" stop-color="#FF8A3D" stop-opacity=".5"/><stop offset="1" stop-color="#FF6A13" stop-opacity="0"/></radialGradient>';
+function rosettes(n,R,cols,y1,y2,L,x1,x2){x1=x1==null?0:x1;x2=x2==null?900:x2;let s='';
+ for(let i=0;i<n;i++){const cx=x1+R()*(x2-x1),cy=y1+R()*(y2-y1),m=5+Math.floor(R()*3),col=cols[Math.floor(R()*cols.length)],r0=R()*6.28;
+  for(let k=0;k<m;k++){const a=r0+k/m*6.283,l=L*(.7+R()*.5),tx=cx+Math.cos(a)*l,ty=cy+Math.sin(a)*l,mx=(cx+tx)/2,my=(cy+ty)/2,px=-Math.sin(a)*3.2,py=Math.cos(a)*3.2;
+   s+=`<path class="gr" data-x="${cx.toFixed(1)}" data-y="${cy.toFixed(1)}" d="M${cx.toFixed(1)},${cy.toFixed(1)} Q${(mx+px).toFixed(1)},${(my+py).toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)} Q${(mx-px).toFixed(1)},${(my-py).toFixed(1)} ${cx.toFixed(1)},${cy.toFixed(1)}Z" fill="${col}" stroke="#03080D" stroke-width=".6"/>`}}
+ return s}
+function fern(x,y,s,a){let l='';for(let i=1;i<=9;i++){const u=i/9,py=-u*70,w=(1-u*.72)*21;
+ [-1,1].forEach(d=>{l+=`<ellipse cx="${(d*w*.6).toFixed(1)}" cy="${py.toFixed(1)}" rx="${w.toFixed(1)}" ry="3.3" transform="rotate(${d*28} ${(d*w*.6).toFixed(1)} ${py.toFixed(1)})" fill="${d<0?'#3E8A55':'#4FA064'}" stroke="#03080D" stroke-width="1"/>`})}
+ return `<g class="tr" data-x="${x}" data-y="${y}" data-k="1.2"><g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0,0 Q4,-35 0,-72" fill="none" stroke="#03080D" stroke-width="3" stroke-linecap="round"/>${l}</g></g>`}
+function tile(cx,cy,w,h,rot,R,ch,Q){Q=Q||{id:'st',hi:'#C2B98F',lo:'#1D1A0E',rim:'#6E7A2E'};let p='',sp='';
+ for(let i=0;i<12;i++){const a=i/12*6.283,c=Math.cos(a),s=Math.sin(a),k=.55,x=cx+Math.sign(c)*Math.pow(Math.abs(c),k)*w/2*(.94+R()*.1),y=cy+Math.sign(s)*Math.pow(Math.abs(s),k)*h/2*(.94+R()*.1);p+=x.toFixed(1)+','+y.toFixed(1)+' '}
+ for(let i=0;i<26;i++)sp+=`<circle cx="${(cx-w/2+R()*w).toFixed(1)}" cy="${(cy-h/2+R()*h).toFixed(1)}" r="${(.6+R()*1.4).toFixed(1)}" fill="${R()>.5?'#2B2619':'#A09672'}" opacity=".45"/>`;
+ const f=h*.7,ty=cy+h*.23,T=`text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="${f}"`;
+ return `<g transform="rotate(${rot} ${cx} ${cy})"><polygon points="${p}" transform="translate(7 8)" fill="#000" opacity=".45" filter="url(#bl)"/><polygon points="${p}" fill="url(#${Q.id})" stroke="#03080D" stroke-width="3" stroke-linejoin="round" filter="url(#rk)"/><polygon points="${p}" fill="url(#sh)" opacity=".5"/>${sp}<text x="${cx+1.6}" y="${ty+1.6}" ${T} fill="${Q.hi}" opacity=".55">${ch}</text><text x="${cx}" y="${ty}" ${T} fill="${Q.lo}" stroke="${Q.rim}" stroke-width="1" stroke-opacity=".6">${ch}</text></g>`}
+function FOREST(){const R=rng(7),G=['#2F6B3E','#3B8548','#44904F','#245633','#1F4D2E'];let b='',bl='',fr='',li='',tl='',ff='';
+ for(let i=0;i<150;i++)b+=`<circle cx="${(R()*900).toFixed(0)}" cy="${(R()*260).toFixed(0)}" r="${(6+R()*10).toFixed(1)}" fill="${G[i%5]}" opacity=".75"/>`;
+ for(let i=0;i<14;i++)li+=`<circle cx="${(R()*900).toFixed(0)}" cy="${(R()*260).toFixed(0)}" r="${(4+R()*8).toFixed(1)}" fill="#9FC4B5" opacity=".55"/>`;
+ [[60,60],[230,215],[440,36],[650,228],[830,70],[860,205]].forEach(f=>{for(let k=0;k<5;k++)fr+=fern(f[0],f[1],.8,k*72+R()*20)});
+ 'SEREON'.split('').forEach((ch,i)=>{const w=88+R()*14,h=122+R()*12,cx=104+i*128+(R()*8-4),cy=130+(R()*10-5);tl+=tile(cx,cy,w,h,R()*8-4,R,ch);
+  for(let k=0;k<7;k++){const a=R()*6.283;bl+=`<circle cx="${(cx+Math.cos(a)*w*.5).toFixed(1)}" cy="${(cy+Math.sin(a)*h*.5).toFixed(1)}" r="${(5+R()*7).toFixed(1)}" fill="${G[k%5]}" opacity=".95"/>`}
+  bl+=rosettes(7,R,G,cy-h/2-8,cy+h/2+8,12,cx-w/2-10,cx+w/2+10);});
+ for(let i=0;i<26;i++){const x=(R()*900).toFixed(0),y=(R()*260).toFixed(0);ff+=`<g class="ff" data-x="${x}" data-y="${y}" transform="translate(${x} ${y})"><circle r="11" fill="url(#fg)" opacity=".7"/><circle r="2.4" fill="#F4FF7A"/></g>`}
+ return SV+'<defs>'+DEFS+DEFS2+'<linearGradient id="mw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#143F26"/><stop offset="1" stop-color="#091F14"/></linearGradient><linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A6E55"/><stop offset="1" stop-color="#453F2F"/></linearGradient><radialGradient id="fg"><stop offset="0" stop-color="#E8F23A"/><stop offset=".5" stop-color="#C8E02A" stop-opacity=".45"/><stop offset="1" stop-color="#9CC21A" stop-opacity="0"/></radialGradient></defs><rect width="900" height="260" fill="url(#mw)"/>'+'<g filter="url(#bl)">'+b+'</g>'+rosettes(70,R,G,10,260,16)+li+fr+tl+bl+ff+VIG+INSET+GRAIN+'</svg>'}
+function agave(x,y,s){let l='';[0,45,90,135,180,225,270,315].forEach(a=>{l+=`<polygon points="0,0 -5,-24 0,-44 5,-24" transform="rotate(${a})" fill="#7A4FA0" stroke="#03080D" stroke-width=".9"/>`});return `<g class="tr" data-x="${x}" data-y="${y}" data-k="1.1"><g transform="translate(${x} ${y}) scale(${s})">${l}</g></g>`}
+function DESERT(){const R=rng(21),C=['#B77AC4','#8E5AA8','#D49AD6','#6C4690'],Q={id:'st2',hi:'#D9B8E6',lo:'#1A0F2B',rim:'#B77AC4'};let b='',tl='',bl='',pl='',g='',f='';
+ for(let i=0;i<16;i++){const y=130+i*9;b+=`<path d="M0,${y} q60,-9 120,0 t120,0 t120,0 t120,0 t120,0 t120,0 t120,0 t120,0" fill="none" stroke="#E7B5E6" stroke-width="1.6" opacity=".25"/>`}
+ [[60,258,1.2],[210,262,1],[540,262,1.3],[700,264,1.1],[860,256,1.2]].forEach(p=>{pl+=agave(p[0],p[1],p[2])});
+ 'SEREON'.split('').forEach((ch,i)=>{const w=88+R()*14,h=122+R()*12,cx=104+i*128+(R()*8-4),cy=130+(R()*10-5);tl+=tile(cx,cy,w,h,R()*8-4,R,ch,Q);
+  bl+=`<ellipse cx="${cx}" cy="${cy+h/2}" rx="${w*.62}" ry="8" fill="#C98BC7" opacity=".5"/>`;
+  bl+=rosettes(7,R,C,cy-h/2-8,cy+h/2+8,12,cx-w/2-10,cx+w/2+10);});
+ [[70,236],[300,246],[470,240],[640,238],[860,242]].forEach(p=>{g+=`<g class="gl" data-x="${p[0]}" data-y="${p[1]}" data-s="1.1"><circle class="ha" cx="${p[0]}" cy="${p[1]}" r="28" fill="url(#hg)" opacity="0"/><g class="hd" transform="translate(${p[0]} ${p[1]}) scale(.88)"><polygon points="0,-20 10,0 -10,0" fill="#FF6A13" stroke="#03080D" stroke-width="2.5" stroke-linejoin="round"/></g></g>`});
+ for(let i=0;i<14;i++){const x=(R()*900).toFixed(0),y=(R()*260).toFixed(0);f+=`<g class="ff" data-x="${x}" data-y="${y}" transform="translate(${x} ${y})"><circle r="9" fill="url(#hg)" opacity=".5"/><circle r="2" fill="#FFE2B0"/></g>`}
+ return SV+'<defs>'+DEFS+DEFS2+'<linearGradient id="sd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E1458"/><stop offset=".55" stop-color="#6A3496"/><stop offset="1" stop-color="#B0508F"/></linearGradient><linearGradient id="st2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8E7AA6"/><stop offset="1" stop-color="#46365F"/></linearGradient></defs><rect width="900" height="260" fill="url(#sd)"/><rect width="900" height="260" fill="url(#ht)" opacity=".15"/><g filter="url(#bl)">'+b+'</g><g id="trail"></g>'+rosettes(60,R,C,10,260,14)+pl+tl+bl+g+f+VIG+INSET+GRAIN+'</svg>'}
+function heroSvg(){const e=LITE?'hory':ENV;return e==='desert'?DESERT():e==='forest'?FOREST():HERO}
+document.addEventListener('click',e=>{if(e.target.id==='dcLoad'){window.__dc=1;showComm('d')}});
+setTimeout(function(){const b=$('#liteBtn');if(!b)return;b.textContent='Úsporný režim: '+(LITE?'zap':'vyp');b.onclick=()=>{try{localStorage.setItem('sereon_lite',LITE?'0':'1')}catch(e){}location.reload()}},0);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-env]');if(!b)return;ENV=b.dataset.env;try{sessionStorage.setItem('sereon_env2',ENV)}catch(x){}
+ const sc=document.querySelector('#view .scene');if(sc){sc.innerHTML=heroSvg();bindHero()}});
+function mkTrail(g){const els=[],NSV='http://www.w3.org/2000/svg';
+ for(let i=0;i<60;i++){const mk=function(w,c){const e=document.createElementNS(NSV,'line');e.setAttribute('stroke',c);e.setAttribute('stroke-width',w);e.setAttribute('stroke-linecap','round');e.setAttribute('opacity','0');g.appendChild(e);return e};
+  els.push({b1:mk(3,'#F0C4EE'),b2:mk(3,'#F0C4EE'),gr:mk(9,'#1B0A33'),o:0})}
+ return{els:els,i:0,lx:0,ly:0,has:false}}
+function trailStep(H,vx,vy,inside){const T=H.trl;
+ if(!inside){T.has=false}
+ else if(!T.has){T.lx=vx;T.ly=vy;T.has=true}
+ else{const dx=vx-T.lx,dy=vy-T.ly,len=Math.sqrt(dx*dx+dy*dy);
+  if(len>6){const o=T.els[T.i++%T.els.length],nx=-dy/len*7,ny=dx/len*7,w=Math.min(13,6+len*.4),x1=T.lx,y1=T.ly;
+   function S(e,ax,ay,bx,by,sw){e.setAttribute('x1',ax.toFixed(1));e.setAttribute('y1',ay.toFixed(1));e.setAttribute('x2',bx.toFixed(1));e.setAttribute('y2',by.toFixed(1));e.setAttribute('stroke-width',sw.toFixed(1))}
+   S(o.gr,x1,y1,vx,vy,w);S(o.b1,x1+nx*(w/9+.35),y1+ny*(w/9+.35),vx+nx*(w/9+.35),vy+ny*(w/9+.35),2.6);S(o.b2,x1-nx*(w/9+.35),y1-ny*(w/9+.35),vx-nx*(w/9+.35),vy-ny*(w/9+.35),2.6);
+   o.o=1;T.lx=vx;T.ly=vy}}
+ T.els.forEach(function(o){if(o.o>0){o.o=o.o<.02?0:o.o*.992;o.gr.setAttribute('opacity',(o.o*.85).toFixed(2));o.b1.setAttribute('opacity',(o.o*.9).toFixed(2));o.b2.setAttribute('opacity',(o.o*.9).toFixed(2))}})}
+let T3=null;
+function load3(cb){if(window.THREE)return cb();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=cb;document.head.appendChild(s)}
+function stop3(){if(T3){cancelAnimationFrame(T3.raf);try{T3.r.dispose();T3.r.forceContextLoss()}catch(e){}T3.cv.remove();T3.hero.classList.remove('is3d');T3=null}}
+function start3(){stop3();if(RM||ENV==='hory')return;const hero=document.querySelector('#view .hero');if(!hero)return;load3(function(){if(!hero.isConnected||T3)return;try{build3(hero)}catch(e){stop3()}})}
+function build3(hero){
+ const D=ENV==='desert',R=rng(D?5:9),cv=document.createElement('canvas');cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block';hero.appendChild(cv);
+ const r=new THREE.WebGLRenderer({canvas:cv,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
+ const sc=new THREE.Scene();sc.background=new THREE.Color(D?0x3a1b63:0x0a2316);
+ const cam=new THREE.PerspectiveCamera(38,3.4,.1,100);cam.position.set(0,10.5,6.5);cam.lookAt(0,0,0);
+ const gm=new THREE.DataTexture(new Uint8Array([70,150,255]),3,1,THREE.LuminanceFormat);gm.minFilter=gm.magFilter=THREE.NearestFilter;gm.needsUpdate=true;
+ const M=c=>new THREE.MeshToonMaterial({color:c,gradientMap:gm}),OL=new THREE.MeshBasicMaterial({color:0x03080d,side:THREE.BackSide});
+ sc.add(new THREE.AmbientLight(D?0x9070c0:0x6f9a7a,.75));const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(-6,10,4);sc.add(dl);
+ const pl=new THREE.PointLight(0xff6a13,2.4,10,1.4);pl.position.set(6,1.4,-1);sc.add(pl);
+ const GW=34,GD=14,g=new THREE.PlaneGeometry(GW,GD,120,50);g.rotateX(-Math.PI/2);
+ sc.add(new THREE.Mesh(g,M(D?0x6a3a96:0x17452a)));
+ const hp=g.attributes.position,hgt=new Float32Array(hp.count),slabs=[];
+ 'SEREON'.split('').forEach((ch,i)=>{const x=(i-2.5)*3.7,g2=new THREE.BoxGeometry(2.9+R()*.3,.7,3.5+R()*.4,3,1,3),p=g2.attributes.position;
+  for(let k=0;k<p.count;k++)p.setXYZ(k,p.getX(k)+(R()-.5)*.16,p.getY(k)+(R()-.5)*.08,p.getZ(k)+(R()-.5)*.16);g2.computeVertexNormals();
+  const m=new THREE.Mesh(g2,M(D?0x8e7aa6:0x7a6e55)),o=new THREE.Mesh(g2,OL);o.scale.setScalar(1.05);m.add(o);m.position.set(x,.3,0);m.rotation.y=(R()-.5)*.14;sc.add(m);slabs.push(m);
+  GL[ch].forEach(q=>{for(let k=0;k<q.length-1;k++){const a=q[k],b=q[k+1],dx=(b[0]-a[0])*1.5,dz=(b[1]-a[1])*2.2,s=new THREE.Mesh(new THREE.BoxGeometry(Math.hypot(dx,dz)+.12,.06,.2),M(D?0x1a0f2b:0x1d1a0e));
+   s.position.set(((a[0]+b[0])/2-.5)*1.5,.37,((a[1]+b[1])/2-.5)*2.2);s.rotation.y=-Math.atan2(dz,dx);m.add(s)}})});
+ const N=D?520:1500,cg=new THREE.ConeGeometry(.12,.55,5);cg.translate(0,.27,0);const im=new THREE.InstancedMesh(cg,M(0xffffff),N),dm=new THREE.Object3D(),T=[],col=new THREE.Color(),pal=D?[0xb77ac4,0x8e5aa8,0xd49ad6]:[0x2f6b3e,0x3b8548,0x44904f,0x245633];
+ for(let i=0;i<N;i++){let x,z;do{x=(R()-.5)*GW*.85;z=(R()-.5)*GD*.8}while(slabs.some(s=>Math.abs(x-s.position.x)<1.6&&Math.abs(z)<1.9));
+  T.push({x:x,z:z,ax:0,az:0,vx:0,vz:0,s:.7+R()*.9});im.setColorAt(i,col.setHex(pal[i%pal.length]))}
+ sc.add(im);
+ const FF=[];for(let i=0;i<(D?10:26);i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.07,8,6),new THREE.MeshBasicMaterial({color:D?0xffe2b0:0xf4ff7a}));m.userData={bx:(R()-.5)*26,bz:(R()-.5)*10,ph:R()*6.3};sc.add(m);FF.push(m)}
+ const ray=new THREE.Raycaster(),pln=new THREE.Plane(new THREE.Vector3(0,1,0),0),tg=new THREE.Vector3(),idle=new THREE.Vector3(6,0,-1),cur=idle.clone(),last=idle.clone();
+ T3={r:r,cv:cv,hero:hero,raf:0};hero.classList.add('is3d');
+ const t0=performance.now();let fr=0;
+ function loop(){if(!hero.isConnected){stop3();return}T3.raf=requestAnimationFrame(loop);const b=hero.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight||b.width<10)return;
+  const w=b.width,h=b.height;if(cv.width!==Math.round(w*r.getPixelRatio())){r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  const on=PTR.has,t=(performance.now()-t0)/1000;
+  if(on){ray.setFromCamera({x:((PTR.x-b.left)/w)*2-1,y:-((PTR.y-b.top)/h)*2+1},cam);if(ray.ray.intersectPlane(pln,tg))cur.lerp(tg,.25)}else cur.lerp(idle,.05);
+  const inside=on&&PTR.x>=b.left&&PTR.x<=b.right&&PTR.y>=b.top&&PTR.y<=b.bottom;pl.position.set(cur.x,1.3+Math.sin(t*3)*.08,cur.z);
+  const vx=cur.x-last.x,vz=cur.z-last.z;last.copy(cur);
+  for(let i=0;i<N;i++){const o=T[i],dx=o.x-cur.x,dz=o.z-cur.z,d=Math.sqrt(dx*dx+dz*dz),f=on?Math.max(0,1-d/2.4):0,k=f*f*(3-2*f),sw=Math.sin(t*1.6+o.x*.7+o.z*.5)*.06;
+   o.vx+=(dx/(d+.01)*k-o.ax+sw)*.14+k*vx*.8;o.vz+=(dz/(d+.01)*k-o.az)*.14+k*vz*.8;o.vx*=.82;o.vz*=.82;o.ax+=o.vx;o.az+=o.vz;
+   dm.position.set(o.x,0,o.z);dm.rotation.set(o.az,0,-o.ax);dm.scale.set(o.s,o.s,o.s);dm.updateMatrix();im.setMatrixAt(i,dm.matrix)}
+  im.instanceMatrix.needsUpdate=true;
+  FF.forEach(m=>{const u=m.userData,d=Math.hypot(m.position.x-cur.x,m.position.z-cur.z),f=on?Math.max(0,1-d/7):0,tx=u.bx+Math.sin(t*.6+u.ph)*1.2,tz=u.bz+Math.cos(t*.5+u.ph);
+   m.position.x+=(tx*(1-f)+(cur.x+Math.cos(t*1.5+u.ph)*1.1)*f-m.position.x)*.04;m.position.z+=(tz*(1-f)+(cur.z+Math.sin(t*1.8+u.ph)*1.1)*f-m.position.z)*.04;m.position.y=.9+Math.sin(t*2+u.ph)*.25});
+  if(D){if(inside&&Math.hypot(vx,vz)>.02){for(let i=0;i<hp.count;i++){const dx=hp.getX(i)-cur.x,dz=hp.getZ(i)-cur.z,d=Math.sqrt(dx*dx+dz*dz);if(d<1.1)hgt[i]+=d<.5?-.16*(1-d/.5):.07*(1-(d-.5)/.6)}}
+   for(let i=0;i<hp.count;i++){hgt[i]*=.997;hp.setY(i,hgt[i])}hp.needsUpdate=true;if(++fr%3==0)g.computeVertexNormals()}
+  r.render(sc,cam)}
+ loop()}
 function bindHero(){
   var hero=document.querySelector('#view .hero'); if(!hero){HS=null;return}
   var svg=hero.querySelector('svg'),q=function(s){return Array.prototype.slice.call(svg.querySelectorAll(s))},n=function(g,k){return +g.dataset[k]};
@@ -266,7 +396,8 @@ function bindHero(){
     glow:q('.gl').map(function(g){return{hd:g.querySelector('.hd'),ha:g.querySelector('.ha'),x:n(g,'x'),y:n(g,'y'),s:n(g,'s'),t:0,pt:-1}}),
     flies:q('.ff').map(function(g,i){return{g:g,bx:n(g,'x'),by:n(g,'y'),x:n(g,'x'),y:n(g,'y'),ph:i*1.9+.5}}),
     birds:q('.bd').map(function(g,i){return{g:g,x:n(g,'x'),y:n(g,'y'),v:n(g,'v'),ox:0,oy:0,ph:i*2.3}})};
-  LX=null; kickHero();
+  var tg=svg.querySelector('#trail');HS.trl=tg?mkTrail(tg):null;
+  LX=null; kickHero(); start3();
 }
 function kickHero(){ if(HS&&!raf2) raf2=requestAnimationFrame(frame) }
 function frame(ts){
@@ -278,12 +409,17 @@ function frame(ts){
   if(LX===null||RM){LX=tx;LY=ty}else{LX+=(tx-LX)*.2;LY+=(ty-LY)*.2}
   var inside=on&&PTR.x>=r.left&&PTR.x<=r.right&&PTR.y>=r.top&&PTR.y<=r.bottom;
   var st=H.hero.style; st.setProperty('--hx',LX.toFixed(1)+'px'); st.setProperty('--hy',LY.toFixed(1)+'px'); st.setProperty('--ho',inside?1:0);
+  if(H.hero.classList.contains('is3d')){if(!RM)raf2=requestAnimationFrame(frame);return}
   var vx=(LX-ox)/s,vy=(LY-oy)/s,ease=RM?1:.14,i,o,dx,dy,d,f;
-  for(i=0;i<H.trees.length;i++){o=H.trees[i];dx=o.x-vx;dy=o.y-26-vy;d=Math.sqrt(dx*dx+dy*dy);f=on?Math.max(0,1-d/150):0;
-    o.a+=((dx>=0?1:-1)*f*13*o.k-o.a)*ease;
+  var cvx=H.px==null?0:vx-H.px;H.px=vx;var wd=RM?0:1,ta;
+  function sm(u){return u*u*(3-2*u)}
+  for(i=0;i<H.trees.length;i++){o=H.trees[i];dx=o.x-vx;dy=o.y-26-vy;d=Math.sqrt(dx*dx+dy*dy);f=on?sm(Math.max(0,1-d/150)):0;
+    ta=(dx>=0?1:-1)*f*13*o.k+wd*1.5*o.k*Math.sin(ts*.0012+o.x*.03);
+    if(RM){o.a=ta;o.v=0}else{o.v=(o.v||0)+(ta-o.a)*.09+f*cvx*.35*o.k;o.v*=.88;o.a+=o.v}
     if(Math.abs(o.a-o.pa)>.03){o.g.setAttribute('transform','rotate('+o.a.toFixed(2)+' '+o.x+' '+o.y+')');o.pa=o.a}}
-  for(i=0;i<H.grass.length;i++){o=H.grass[i];dx=o.x-vx;dy=o.y-8-vy;d=Math.sqrt(dx*dx+dy*dy);f=on?Math.max(0,1-d/85):0;
-    o.a+=((dx>=0?1:-1)*f*32-o.a)*(RM?1:.2);
+  for(i=0;i<H.grass.length;i++){o=H.grass[i];dx=o.x-vx;dy=o.y-8-vy;d=Math.sqrt(dx*dx+dy*dy);f=on?sm(Math.max(0,1-d/90)):0;
+    ta=(dx>=0?1:-1)*f*34+wd*3.2*Math.sin(ts*.002+o.x*.05+o.y*.03);
+    if(RM){o.a=ta;o.v=0}else{o.v=(o.v||0)+(ta-o.a)*.16+f*cvx*1.1;o.v*=.8;o.a+=o.v}
     if(Math.abs(o.a-o.pa)>.05){o.g.setAttribute('transform','rotate('+o.a.toFixed(2)+' '+o.x+' '+o.y+')');o.pa=o.a}}
   for(i=0;i<H.glow.length;i++){o=H.glow[i];dx=o.x-vx;dy=o.y-vy;d=Math.sqrt(dx*dx+dy*dy);
     o.t+=((on?Math.max(0,1-d/110):0)-o.t)*(RM?1:.12);
@@ -292,7 +428,7 @@ function frame(ts){
     var drift=RM?0:1,bx=o.bx+drift*16*Math.sin(ts*.0006+o.ph),by=o.by+drift*10*Math.sin(ts*.0009+o.ph*1.3);
     dx=o.x-vx;dy=o.y-vy;d=Math.sqrt(dx*dx+dy*dy);f=on?Math.max(0,1-d/200):0;
     var gx=bx*(1-f)+(vx+26*Math.cos(ts*.0016+o.ph))*f,gy=by*(1-f)+(vy+16*Math.sin(ts*.002+o.ph))*f;
-    o.x+=(gx-o.x)*(RM?1:.07);o.y+=(gy-o.y)*(RM?1:.07);
+    o.x+=(gx-o.x)*(RM?1:.035);o.y+=(gy-o.y)*(RM?1:.035);if(!RM&&d<90&&Math.abs(cvx)>5){o.x+=(o.x>=vx?1:-1)*Math.min(9,Math.abs(cvx))*.7}
     o.g.setAttribute('transform','translate('+o.x.toFixed(1)+' '+o.y.toFixed(1)+')');
     o.g.setAttribute('opacity',RM?1:(.55+.45*Math.sin(ts*.004+o.ph)).toFixed(2));}
   for(i=0;i<H.birds.length;i++){o=H.birds[i];
@@ -301,6 +437,7 @@ function frame(ts){
     o.ox+=((dx>=0?1:-1)*f*48-o.ox)*(RM?1:.1);o.oy+=(-f*30-o.oy)*(RM?1:.1);
     var fl=RM?1:.5+.5*Math.abs(Math.sin(ts*.011+o.ph));
     o.g.setAttribute('transform','translate('+(o.x+o.ox).toFixed(1)+' '+(o.y+o.oy).toFixed(1)+') scale(1 '+fl.toFixed(2)+')');}
+  if(H.trl) trailStep(H,vx,vy,inside);
   if(!RM) raf2=requestAnimationFrame(frame);
 }
 const CFG={owner:'krvavapistolka-dotcom',repo:'sereon',file:'content.json',
@@ -394,7 +531,7 @@ const DEFAULT={
   ]
 };
 const PRISTINE=JSON.stringify(DEFAULT);
-let lockedList=[], orderList=[], pubData=null, data=JSON.parse(PRISTINE), pubSource='vstavaná kópia (content.json sa nenašiel)', token=null, admin=false, dirty=false, privOK=false;
+let lockedList=[], orderList=[], deletedIds=[], pubData=null, data=JSON.parse(PRISTINE), pubSource='vstavaná kópia (content.json sa nenašiel)', token=null, admin=false, dirty=false, privOK=false;
 try{token=sessionStorage.getItem('sereon_token')}catch(e){}
 
 const $=s=>document.querySelector(s);
@@ -465,7 +602,7 @@ function menuHtml(v,cp){
   return items.map(it=>it.l?`<span class="lockitem" role="link" aria-disabled="true" title="Zatiaľ zamknuté">🔒 ${esc(it.l.title||'')} <small>zamknuté</small></span>`
     :`<a href="#/${encodeURIComponent(it.p.id)}" class="${cp&&it.p.id===cp.id?'on':''}">${esc(it.p.title)}${admin&&!pageVisible(it.p)?'<span class="lk">🔒 skryté</span>':''}</a>`).join('');
 }
-function visibilityData(){ return {order:data.pages.map(p=>p.id),hidden:data.pages.map((p,i)=>({id:p.id,title:p.title,pos:i,vis:pageVisible(p)})).filter(x=>!x.vis).map(x=>({id:x.id,title:x.title,pos:x.pos}))} }
+function visibilityData(){ return {order:data.pages.map(p=>p.id),deleted:deletedIds,hidden:data.pages.map((p,i)=>({id:p.id,title:p.title,pos:i,vis:pageVisible(p)})).filter(x=>!x.vis).map(x=>({id:x.id,title:x.title,pos:x.pos}))} }
 function drawMenu(){
   const cp=curPage(), v=vis();
   $('#menu').innerHTML=menuHtml(v,cp);
@@ -481,7 +618,7 @@ function drawView(){
   const p=curPage(), v=$('#view');
   if(!p){ v.innerHTML='<h1>Sereon</h1><p>Zatiaľ tu nie je zverejnený žiadny obsah.</p>'; drawMenu(); updatePageBtn(); applyEdit(); return }
   const first=p===vis()[0];
-  v.innerHTML='<div class="hero">'+HERO+'<i class="orb"></i></div><div class="pad">'+(admin?`<p class="hint">Režim úprav: klikni do nadpisu alebo textu a píš. </p><div class="row" style="margin:0 0 16px"><span class="badge ${p.pub?'':'off'}">${p.pub?'Verejná podstránka':'Skrytá podstránka'}</span><button id="togPage2">${p.pub?'Skryť pred návštevníkmi':'Zverejniť pre návštevníkov'}</button></div>`:'')
+  v.innerHTML='<div class="hero"><div class="scene">'+heroSvg()+'</div><div class="env"><button data-env="hory">Hory</button><button data-env="forest">Les</button><button data-env="desert">Púšť</button></div><i class="orb"></i></div><div class="pad">'+(admin?`<p class="hint">Režim úprav: klikni do nadpisu alebo textu a píš. </p><div class="row" style="margin:0 0 16px"><span class="badge ${p.pub?'':'off'}">${p.pub?'Verejná podstránka':'Skrytá podstránka'}</span><button id="togPage2">${p.pub?'Skryť pred návštevníkmi':'Zverejniť pre návštevníkov'}</button></div>`:'')
    +`<h1 id="vTitle"></h1>${first?'<p class="tag" id="vTag"></p>':''}${p.special==='account'?`<div id="vBody" data-special="1"><div class="acc-rib"><b>Pripravuje sa.</b><span>Účet v Sereone sa ešte len robí. Toto je zatiaľ iba rozloženie a dizajn karty.</span></div>
 <div class="acc-wrap"><div>
 <div class="acc-box"><h3>Profil</h3><div class="acc-top"><div class="acc-av"></div><div style="flex:1"><div class="sk" style="width:55%"></div><div class="sk" style="width:35%"></div></div></div></div>
@@ -546,7 +683,7 @@ function showComm(which){
   $('#tabDiscord').classList.toggle('on',which==='d');
   $('#tabGithub').classList.toggle('on',which==='g');
   if(which==='d'){
-    $('#comm').innerHTML=`<iframe title="Discord server" src="https://discord.com/widget?id=${CFG.discordId}&theme=dark" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+    $('#comm').innerHTML=`${LITE&&!window.__dc?'<button id="dcLoad" class="primary">Načítať náhľad Discordu</button><p class="note">Úsporný režim: náhľad sa nenačítava automaticky.</p>':''}<iframe loading="lazy" style="${LITE&&!window.__dc?'display:none':''}" title="Discord server" src="${LITE&&!window.__dc?'about:blank':'https://discord.com/widget?id='+CFG.discordId+'&theme=dark'}" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
     <p class="note">Živý prehľad Discord servera. Ak je prázdny, treba na serveri zapnúť <i>Server Settings → Widget</i>.</p>
     <div class="row"><a class="btn primary" target="_blank" rel="noopener" href="${CFG.discordUrl}">Otvoriť Discord kanál</a></div>`;
   }else{
@@ -597,6 +734,11 @@ async function putFile(repo,path,obj,msg){
   }
   throw new Error('Zápis '+path+' zlyhal (konflikt verzií)');
 }
+function addDefaultsHidden(){
+  // temy zo zakladneho obsahu, ktore na webe zatial nie su, sa v rezime spravcu ukazu ako skryte (pre verejnost nedostupne)
+  const have=new Set(data.pages.map(p=>p.id)), gone=new Set(deletedIds);
+  JSON.parse(PRISTINE).pages.forEach(p=>{ if(!have.has(p.id)&&!gone.has(p.id)){ const q=normalize({pages:[p]}).pages[0]; q.pub=false; data.pages.push(q) } });
+}
 function reconcile(full){
   // verejný obsah je zdroj pravdy: zverejnené podstránky sa berú zo stránky,
   // z uloženej kópie sa pridajú len skryté podstránky, ktoré na stránke nie sú
@@ -613,7 +755,7 @@ async function loadFull(){
     try{ const r=await gh(`/repos/${CFG.owner}/${CFG.privRepo}/contents/${CFG.privFile}`); if(r.ok){ const j=await r.json(); full=normalize(JSON.parse(b64dec(j.content))) } }catch(e){}
   }
   if(!full){ try{ const s=localStorage.getItem('sereon_full'); if(s) full=normalize(JSON.parse(s)) }catch(e){} }
-  data=normalize(reconcile(full));
+  data=normalize(reconcile(full)); addDefaultsHidden();
   try{
     const w=localStorage.getItem('sereon_work');
     if(w){
@@ -664,7 +806,7 @@ $('#delPage').onclick=()=>{
   const p=curPage(); if(!p) return;
   if(data.pages.length<2) return toast('Musí zostať aspoň jedna stránka.');
   if(!confirm('Naozaj zmazať stránku „'+p.title+'“?')) return;
-  data.pages.splice(data.pages.indexOf(p),1); markDirty(); location.hash='#/'+data.pages[0].id; drawView();
+  data.pages.splice(data.pages.indexOf(p),1); deletedIds=deletedIds.filter(x=>x!==p.id).concat(p.id); markDirty(); location.hash='#/'+data.pages[0].id; drawView();
 };
 $('#discard').onclick=async()=>{
   if(!confirm('Zahodiť všetky neuložené zmeny a načítať naposledy uloženú verziu?')) return;
@@ -676,7 +818,7 @@ $('#reset').onclick=()=>{
   const add=JSON.parse(PRISTINE).pages.filter(p=>!have.has(p.id));
   if(!add.length) return report('Nič nechýba','Všetky základné témy už na stránke sú. Existujúce podstránky sa nemenia.');
   if(!confirm('Pridať chýbajúce témy ('+add.length+'):\n'+add.map(p=>'- '+p.title).join('\n')+'\n\nExistujúce podstránky sa nezmenia. Pridané budú verejné, skryješ si ich tlačidlom na podstránke.')) return;
-  normalize({pages:add}); add.forEach(p=>data.pages.push(p));
+  normalize({pages:add}); add.forEach(p=>data.pages.push(p)); deletedIds=deletedIds.filter(id=>!add.some(p=>p.id===id));
   markDirty(); drawView(); toast('Pridané témy: '+add.length+'. Klikni Uložiť a publikovať.');
 };
 $('#imp').onclick=()=>$('#impFile').click();
@@ -731,7 +873,7 @@ function updateSrc(){ const s=$('#srcStatus'); if(s) s.textContent='Verejný obs
 /* start */
 async function loadPublic(){
   try{const r=await fetch(CFG.file+'?'+Date.now()); if(r.ok){ data=await r.json(); pubSource='GitHub content.json' } else { data=JSON.parse(PRISTINE); pubSource='vstavaná kópia (content.json sa nenašiel, HTTP '+r.status+')' }}catch(e){ data=JSON.parse(PRISTINE); pubSource='vstavaná kópia (content.json sa nepodarilo načítať)' }
-  try{const rv=await fetch('visibility.json?'+Date.now()); if(rv.ok){ const vj=await rv.json(); lockedList=vj.hidden||[]; orderList=vj.order||[] }}catch(e){}
+  try{const rv=await fetch('visibility.json?'+Date.now()); if(rv.ok){ const vj=await rv.json(); lockedList=vj.hidden||[]; orderList=vj.order||[]; deletedIds=vj.deleted||[] }}catch(e){}
   normalize(data); pubData=JSON.parse(JSON.stringify(data)); updateSrc();
 }
 (async()=>{
