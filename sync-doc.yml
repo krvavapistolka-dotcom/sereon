@@ -1,4 +1,4 @@
-name: Sync Google dokumentu
+name: .github/workflows/sync-doc.yml
 on:
   schedule:
     - cron: "*/30 * * * *"
