@@ -127,7 +127,7 @@ button,.btn{border-width:2px;background-image:linear-gradient(rgba(255,255,255,.
 .lite section.card{background-image:none;box-shadow:5px 5px 0 var(--moss2)}.lite aside.card{background-image:none;box-shadow:5px 5px 0 var(--blue)}
 .lite header{box-shadow:none}.lite button,.lite .btn{background-image:none;transition:none}
 .lite #view h1{text-shadow:2px 2px 0 var(--ink)}.lite .hero{height:clamp(130px,34vw,200px)}
-</style>
+.story p{white-space:pre-line}</style>
 </head>
 <body>
 <div id="bgfx" aria-hidden="true"><div class="glow"></div><div class="dots"></div></div>
@@ -527,11 +527,18 @@ const DEFAULT={
       "pub": true,
       "special": "account",
       "html": ""
+    },
+    {
+      "id": "pribeh",
+      "title": "Príbeh (rozpracovaný)",
+      "pub": true,
+      "special": "story",
+      "html": ""
     }
   ]
 };
 const PRISTINE=JSON.stringify(DEFAULT);
-let lockedList=[], orderList=[], deletedIds=[], pubData=null, data=JSON.parse(PRISTINE), pubSource='vstavaná kópia (content.json sa nenašiel)', token=null, admin=false, dirty=false, privOK=false;
+let storyData=null, lockedList=[], orderList=[], deletedIds=[], pubData=null, data=JSON.parse(PRISTINE), pubSource='vstavaná kópia (content.json sa nenašiel)', token=null, admin=false, dirty=false, privOK=false;
 try{token=sessionStorage.getItem('sereon_token')}catch(e){}
 
 const $=s=>document.querySelector(s);
@@ -593,6 +600,15 @@ function publicData(){
 }
 
 /* drawing */
+function storyHtml(){
+  const sd=storyData||{}, txt=String(sd.text||'').replace(/\r/g,'').trim();
+  let h='<div id="vBody" data-special="1" class="story"><div class="acc-rib"><b>Rozpracovaný príbeh.</b><span>Príbeh, na ktorom ešte len pracujem. Text sa priebežne dopĺňa a mení, je to pracovná verzia.</span></div>';
+  if(!txt) h+='<p>Text príbehu sa zatiaľ nenačítal. Synchronizácia z Google dokumentu ešte nebehla.</p>';
+  else { const ps=txt.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);
+    for(let i=0;i<ps.length;i++){ if(/^kapitola$/i.test(ps[i])&&/^\d+\.?$/.test(ps[i+1]||'')){ h+='<h2>Kapitola '+esc(ps[i+1].replace('.',''))+'</h2>'; i++ } else h+='<p>'+esc(ps[i])+'</p>' } }
+  if(sd.updated) h+='<p class="note">Naposledy synchronizované z Google dokumentu: '+esc(new Date(sd.updated).toLocaleString('sk-SK'))+'</p>';
+  return h+'</div>';
+}
 function menuHtml(v,cp){
   const items=v.map(p=>({p}));
   if(!admin){ const ids=new Set(v.map(p=>p.id));
@@ -619,7 +635,7 @@ function drawView(){
   if(!p){ v.innerHTML='<h1>Sereon</h1><p>Zatiaľ tu nie je zverejnený žiadny obsah.</p>'; drawMenu(); updatePageBtn(); applyEdit(); return }
   const first=p===vis()[0];
   v.innerHTML='<div class="hero"><div class="scene">'+heroSvg()+'</div><div class="env"><button data-env="hory">Hory</button><button data-env="forest">Les</button><button data-env="desert">Púšť</button></div><i class="orb"></i></div><div class="pad">'+(admin?`<p class="hint">Režim úprav: klikni do nadpisu alebo textu a píš. </p><div class="row" style="margin:0 0 16px"><span class="badge ${p.pub?'':'off'}">${p.pub?'Verejná podstránka':'Skrytá podstránka'}</span><button id="togPage2">${p.pub?'Skryť pred návštevníkmi':'Zverejniť pre návštevníkov'}</button></div>`:'')
-   +`<h1 id="vTitle"></h1>${first?'<p class="tag" id="vTag"></p>':''}${p.special==='account'?`<div id="vBody" data-special="1"><div class="acc-rib"><b>Pripravuje sa.</b><span>Účet v Sereone sa ešte len robí. Toto je zatiaľ iba rozloženie a dizajn karty.</span></div>
+   +`<h1 id="vTitle"></h1>${first?'<p class="tag" id="vTag"></p>':''}${p.special==='story'?storyHtml():p.special==='account'?`<div id="vBody" data-special="1"><div class="acc-rib"><b>Pripravuje sa.</b><span>Účet v Sereone sa ešte len robí. Toto je zatiaľ iba rozloženie a dizajn karty.</span></div>
 <div class="acc-wrap"><div>
 <div class="acc-box"><h3>Profil</h3><div class="acc-top"><div class="acc-av"></div><div style="flex:1"><div class="sk" style="width:55%"></div><div class="sk" style="width:35%"></div></div></div></div>
 <div class="acc-box"><h3>Prehľad</h3><div class="acc-tiles"><div class="acc-tile">Majetok<strong>–</strong></div><div class="acc-tile">Karty<strong>–</strong></div><div class="acc-tile">Aktivita<strong>–</strong></div></div></div>
@@ -873,6 +889,7 @@ function updateSrc(){ const s=$('#srcStatus'); if(s) s.textContent='Verejný obs
 /* start */
 async function loadPublic(){
   try{const r=await fetch(CFG.file+'?'+Date.now()); if(r.ok){ data=await r.json(); pubSource='GitHub content.json' } else { data=JSON.parse(PRISTINE); pubSource='vstavaná kópia (content.json sa nenašiel, HTTP '+r.status+')' }}catch(e){ data=JSON.parse(PRISTINE); pubSource='vstavaná kópia (content.json sa nepodarilo načítať)' }
+  try{const rs=await fetch('story.json?'+Date.now()); if(rs.ok) storyData=await rs.json()}catch(e){}
   try{const rv=await fetch('visibility.json?'+Date.now()); if(rv.ok){ const vj=await rv.json(); lockedList=vj.hidden||[]; orderList=vj.order||[]; deletedIds=vj.deleted||[] }}catch(e){}
   normalize(data); pubData=JSON.parse(JSON.stringify(data)); updateSrc();
 }

@@ -1,0 +1,18 @@
+name: Sync Google dokumentu
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/sync_doc.py
+      - run: |
+          git config user.name "sereon-sync"
+          git config user.email "sereon-sync@users.noreply.github.com"
+          git add story.json
+          git diff --cached --quiet || (git commit -m "Synchronizacia z Google dokumentu" && git push)
