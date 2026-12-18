@@ -538,7 +538,7 @@ const DEFAULT={
   ]
 };
 const PRISTINE=JSON.stringify(DEFAULT);
-let storyData=null, lockedList=[], orderList=[], deletedIds=[], pubData=null, data=JSON.parse(PRISTINE), pubSource='vstavaná kópia (content.json sa nenašiel)', token=null, admin=false, dirty=false, privOK=false;
+let visMeta=null, storyData=null, lockedList=[], orderList=[], deletedIds=[], pubData=null, data=JSON.parse(PRISTINE), pubSource='vstavaná kópia (content.json sa nenašiel)', token=null, admin=false, dirty=false, privOK=false;
 try{token=sessionStorage.getItem('sereon_token')}catch(e){}
 
 const $=s=>document.querySelector(s);
@@ -591,7 +591,8 @@ function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';cl
 
 /* what the current viewer may see */
 const pageVisible=p=>!!p.pub;
-const vis=()=>admin?data.pages:data.pages.filter(pageVisible);
+const regHidden=id=>!!(visMeta&&visMeta.some(m=>m.id===id&&!m.pub));
+const vis=()=>admin?data.pages:data.pages.filter(p=>pageVisible(p)&&!regHidden(p.id));
 const curId=()=>decodeURIComponent(location.hash.replace(/^#\/?/,''));
 const curPage=()=>{const v=vis(); return v.find(p=>p.id===curId())||v[0]||null};
 function publicData(){
@@ -610,15 +611,16 @@ function storyHtml(){
   return h+'</div>';
 }
 function menuHtml(v,cp){
-  const items=v.map(p=>({p}));
-  if(!admin){ const ids=new Set(v.map(p=>p.id));
+  let items=v.map(p=>({p}));
+  if(!admin&&visMeta){ const byId=new Map(v.map(p=>[p.id,p])); items=[]; visMeta.forEach(m=>{ if(m.pub){ if(byId.has(m.id)){items.push({p:byId.get(m.id)});byId.delete(m.id)} } else items.push({l:m}) }); byId.forEach(p=>items.push({p})) }
+  else if(!admin){ const ids=new Set(v.map(p=>p.id));
     lockedList.filter(l=>l&&l.id&&!ids.has(l.id)).slice().sort((a,b)=>(a.pos||0)-(b.pos||0)).forEach(l=>items.splice(Math.min(l.pos||0,items.length),0,{l})) }
-  if(!admin&&orderList.length){ const ix=id=>{const k=orderList.indexOf(id);return k<0?1e6:k}; items.sort((a,b)=>ix((a.p||a.l).id)-ix((b.p||b.l).id)) }
+  if(!admin&&!visMeta&&orderList.length){ const ix=id=>{const k=orderList.indexOf(id);return k<0?1e6:k}; items.sort((a,b)=>ix((a.p||a.l).id)-ix((b.p||b.l).id)) }
   if(!items.length) return '<a>Zatiaľ nič</a>';
   return items.map(it=>it.l?`<span class="lockitem" role="link" aria-disabled="true" title="Zatiaľ zamknuté">🔒 ${esc(it.l.title||'')} <small>zamknuté</small></span>`
     :`<a href="#/${encodeURIComponent(it.p.id)}" class="${cp&&it.p.id===cp.id?'on':''}">${esc(it.p.title)}${admin&&!pageVisible(it.p)?'<span class="lk">🔒 skryté</span>':''}</a>`).join('');
 }
-function visibilityData(){ return {order:data.pages.map(p=>p.id),deleted:deletedIds,hidden:data.pages.map((p,i)=>({id:p.id,title:p.title,pos:i,vis:pageVisible(p)})).filter(x=>!x.vis).map(x=>({id:x.id,title:x.title,pos:x.pos}))} }
+function visibilityData(){ return {version:2,pages:data.pages.map(p=>Object.assign({id:p.id,title:p.title,pub:!!p.pub},p.special?{special:p.special}:{})),order:data.pages.map(p=>p.id),deleted:deletedIds,hidden:data.pages.map((p,i)=>({id:p.id,title:p.title,pos:i,vis:pageVisible(p)})).filter(x=>!x.vis).map(x=>({id:x.id,title:x.title,pos:x.pos}))} }
 function drawMenu(){
   const cp=curPage(), v=vis();
   $('#menu').innerHTML=menuHtml(v,cp);
@@ -761,7 +763,8 @@ function reconcile(full){
   const pd=pubData||{pages:[]}; const ids=new Set(pd.pages.map(p=>p.id));
   const out=pd.pages.map(p=>({...p,pub:true}));
   if(full&&full.pages) full.pages.forEach(p=>{ if(!ids.has(p.id)) out.push({...p,pub:false}) });
-  const ord=orderList.length?orderList:((full&&full.pages)||[]).map(p=>p.id);
+  const ord=visMeta?visMeta.map(m=>m.id):(orderList.length?orderList:((full&&full.pages)||[]).map(p=>p.id));
+  out.forEach(p=>{const m=visMeta&&visMeta.find(x=>x.id===p.id); if(m&&m.special&&!p.special) p.special=m.special});
   if(ord.length){ const ix=id=>{const k=ord.indexOf(id);return k<0?1e6:k}; out.sort((a,b)=>ix(a.id)-ix(b.id)) }
   return {siteTitle:pd.siteTitle||(full&&full.siteTitle)||'Sereon',tagline:(pd.tagline!=null?pd.tagline:(full&&full.tagline))||'',pages:out};
 }
@@ -865,7 +868,7 @@ $('#publish').onclick=async()=>{
     try{localStorage.setItem('sereon_full',JSON.stringify(data))}catch(e){}
     const pd=publicData();
     await putFile(CFG.repo,CFG.file,pd,'Publikovaný obsah (režim správcu)');
-    await putFile(CFG.repo,'visibility.json',visibilityData(),'Zoznam skrytých podstránok (režim správcu)');
+    await putFile(CFG.repo,'visibility.json',visibilityData(),'Zoznam skrytých podstránok (režim správcu)'); visMeta=visibilityData().pages;
     // overenie: prečítať späť, čo je v repozitári
     let n=pd.pages.length;
     try{ const c=await gh(`/repos/${CFG.owner}/${CFG.repo}/contents/${CFG.file}`); if(c.ok){ n=JSON.parse(b64dec((await c.json()).content)).pages.length } }catch(e){}
@@ -890,7 +893,7 @@ function updateSrc(){ const s=$('#srcStatus'); if(s) s.textContent='Verejný obs
 async function loadPublic(){
   try{const r=await fetch(CFG.file+'?'+Date.now()); if(r.ok){ data=await r.json(); pubSource='GitHub content.json' } else { data=JSON.parse(PRISTINE); pubSource='vstavaná kópia (content.json sa nenašiel, HTTP '+r.status+')' }}catch(e){ data=JSON.parse(PRISTINE); pubSource='vstavaná kópia (content.json sa nepodarilo načítať)' }
   try{const rs=await fetch('story.json?'+Date.now()); if(rs.ok) storyData=await rs.json()}catch(e){}
-  try{const rv=await fetch('visibility.json?'+Date.now()); if(rv.ok){ const vj=await rv.json(); lockedList=vj.hidden||[]; orderList=vj.order||[]; deletedIds=vj.deleted||[] }}catch(e){}
+  try{const rv=await fetch('visibility.json?'+Date.now()); if(rv.ok){ const vj=await rv.json(); lockedList=vj.hidden||[]; orderList=vj.order||[]; deletedIds=vj.deleted||[]; visMeta=Array.isArray(vj.pages)?vj.pages:null }}catch(e){}
   normalize(data); pubData=JSON.parse(JSON.stringify(data)); updateSrc();
 }
 (async()=>{
