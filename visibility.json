@@ -1,79 +1,4 @@
 {
-  "version": 2,
-  "pages": [
-    {
-      "id": "uvod",
-      "title": "Sereon ako svet",
-      "pub": true
-    },
-    {
-      "id": "orgorit",
-      "title": "Čo je orgorit",
-      "pub": true
-    },
-    {
-      "id": "yo",
-      "title": "Čo je yo",
-      "pub": true
-    },
-    {
-      "id": "povod",
-      "title": "Pôvod sveta",
-      "pub": true
-    },
-    {
-      "id": "technologie",
-      "title": "Technológie",
-      "pub": true
-    },
-    {
-      "id": "mudra-huba",
-      "title": "Múdra huba",
-      "pub": true
-    },
-    {
-      "id": "multimedialna-karta",
-      "title": "Multimediálna TCG karta",
-      "pub": true
-    },
-    {
-      "id": "vesmirne-lode",
-      "title": "Vesmírne lode",
-      "pub": true
-    },
-    {
-      "id": "planety",
-      "title": "Planéty",
-      "pub": true
-    },
-    {
-      "id": "postavy",
-      "title": "Postavy",
-      "pub": true
-    },
-    {
-      "id": "staty",
-      "title": "Štáty",
-      "pub": true
-    },
-    {
-      "id": "historia",
-      "title": "História multi-toolov",
-      "pub": true
-    },
-    {
-      "id": "ucet",
-      "title": "Účet v Sereone",
-      "pub": true,
-      "special": "account"
-    },
-    {
-      "id": "pribeh",
-      "title": "Príbeh (rozpracovaný)",
-      "pub": true,
-      "special": "story"
-    }
-  ],
   "order": [
     "uvod",
     "orgorit",
@@ -91,5 +16,61 @@
     "pribeh"
   ],
   "deleted": [],
-  "hidden": []
+  "hidden": [
+    {
+      "id": "povod",
+      "title": "Pôvod sveta",
+      "pos": 3
+    },
+    {
+      "id": "technologie",
+      "title": "Technológie",
+      "pos": 4
+    },
+    {
+      "id": "mudra-huba",
+      "title": "Múdra huba",
+      "pos": 5
+    },
+    {
+      "id": "multimedialna-karta",
+      "title": "Multimediálna TCG karta",
+      "pos": 6
+    },
+    {
+      "id": "vesmirne-lode",
+      "title": "Vesmírne lode",
+      "pos": 7
+    },
+    {
+      "id": "planety",
+      "title": "Planéty",
+      "pos": 8
+    },
+    {
+      "id": "postavy",
+      "title": "Postavy",
+      "pos": 9
+    },
+    {
+      "id": "staty",
+      "title": "Štáty",
+      "pos": 10
+    },
+    {
+      "id": "historia",
+      "title": "História multi-toolov",
+      "pos": 11
+    },
+    {
+      "id": "ucet",
+      "title": "Účet v Sereone",
+      "pos": 12
+    },
+    {
+      "id": "pribeh",
+      "title": "Príbeh (rozpracovaný)",
+      "pos": 13
+    }
+  ]
 }
