@@ -127,7 +127,7 @@ button,.btn{border-width:2px;background-image:linear-gradient(rgba(255,255,255,.
 .lite section.card{background-image:none;box-shadow:5px 5px 0 var(--moss2)}.lite aside.card{background-image:none;box-shadow:5px 5px 0 var(--blue)}
 .lite header{box-shadow:none}.lite button,.lite .btn{background-image:none;transition:none}
 .lite #view h1{text-shadow:2px 2px 0 var(--ink)}.lite .hero{height:clamp(130px,34vw,200px)}
-.story p{white-space:pre-line}</style>
+.story p{white-space:pre-line}select{font:600 14px var(--body);background:#050E15;color:var(--tx);border:2px solid var(--ink);border-radius:6px;padding:7px;max-width:260px}.fold{cursor:pointer;font-weight:400}.doc{font-weight:400}</style>
 </head>
 <body>
 <div id="bgfx" aria-hidden="true"><div class="glow"></div><div class="dots"></div></div>
@@ -178,6 +178,8 @@ button,.btn{border-width:2px;background-image:linear-gradient(rgba(255,255,255,.
   <div class="arow">
     <button id="togPage">Podstránka: …</button>
     <button id="addPage">+ Nová podstránka</button>
+    <button id="addChild">+ Podstránka v tejto</button>
+    <select id="parentSel" title="Presunúť do priečinka"></select>
     <button id="up" title="Presunúť stránku vyššie v menu">↑</button>
     <button id="down" title="Presunúť stránku nižšie v menu">↓</button>
     <button class="danger" id="delPage">Zmazať podstránku</button>
@@ -465,7 +467,7 @@ const DEFAULT={
       "id": "yo",
       "title": "Čo je yo",
       "pub": true,
-      "html": "<p>Yo je schopnosť inteligentnej bytosti využívať fyzikálne schopnosti orgoritu vo svoj prospech. Je to tajomná sila sveta Sereon.</p><h2>Ako funguje</h2><p>Yo stojí na orgorite, ktorý je prítomný v tele človeka alebo inej inteligentnej bytosti. Orgorit vie viesť energiu a pôsobiť magnetickou silou aj na nemagnetické objekty. Používanie yo vyžaduje veľa sústredenia.</p><h2>Čo yo dokáže</h2><ul><li>prenos energie</li><li>magnetizmus: pohyb telies</li><li>komunikácia</li><li>telepatia</li></ul><h2>Formy yo</h2><p>Yo môže mať viac foriem:</p><ul><li>ako energia dokáže pôsobiť na objekty</li><li>dokáže sa zhmotniť do objektu alebo minimálne imitovať všetky jeho vlastnosti, čo znamená, že sa správa úplne ako objekt: nahrádza ho alebo tvorí nové objekty</li></ul><h2>Yo citlivosť</h2><p>Každý človek vníma yo inak. V svete Sereon sa meria <strong>yo citlivosť</strong> a <strong>yo vnemy</strong>. Skúšajú ich napríklad politickí predstavitelia, keď posudzujú mladého dediča významného rodu spolu s jeho povahou, názormi a intuíciou.</p><h2>Múdra huba</h2><p>Múdra huba je symbiont, ktorý schopnosti yo zvyšuje. Jej mycélium sa dostane priamo do nervovej sústavy a pomáha neurónom spracovať sústredenosť na manipulované objekty. Vďaka nej sa dajú naučiť aj zložitejšie využitia yo a človek sa stane plnohodnotným <strong>yo užívateľom</strong>.</p><h2>Yo v rodinách</h2><p>Schopnosť sa často dedí v rodoch a v rodine sa odovzdávajú aj pomôcky, napríklad <strong>yo palica</strong>, ktorá sa v rodine Džerafeja Muna traduje po generácie.</p>"
+      "html": "<p>Yo je schopnosť inteligentnej bytosti využívať fyzikálne schopnosti orgoritu vo svoj prospech. Je to tajomná sila sveta Sereon.</p><h2>Ako funguje</h2><p>Yo stojí na orgorite, ktorý je prítomný v tele človeka alebo inej inteligentnej bytosti. Orgorit vie viesť energiu a pôsobiť magnetickou silou aj na nemagnetické objekty. Používanie yo vyžaduje veľa sústredenia.</p><h2>Čo yo dokáže</h2><ul><li>prenos energie</li><li>magnetizmus: pohyb telies</li><li>komunikácia</li><li>telepatia</li></ul><h2>Formy yo</h2><p>Yo môže mať viac foriem:</p><ul><li>ako energia dokáže pôsobiť na objekty</li><li>dokáže sa zhmotniť do objektu alebo minimálne imitovať všetky jeho vlastnosti, čo znamená, že sa správa úplne ako objekt: nahrádza ho alebo tvorí nové objekty</li></ul><h2>Náročnosť a energia</h2><p>Yo je veľmi namáhavé umenie, hlavne kvôli potrebnej sústredenosti a energii v tele.</p><ul><li>Energiu je možné získať konzumovaním jedla alebo absorbovaním energie z iných objektov či živých bytostí.</li><li>Yo je veľmi závislé na množstve orgoritu v bunkách užívateľa, čo prináša aspekt vyvoleného alebo potrebného učenia.</li></ul><h2>Yo citlivosť</h2><p>Každý človek vníma yo inak. V svete Sereon sa meria <strong>yo citlivosť</strong> a <strong>yo vnemy</strong>. Skúšajú ich napríklad politickí predstavitelia, keď posudzujú mladého dediča významného rodu spolu s jeho povahou, názormi a intuíciou.</p><h2>Múdra huba</h2><p>Múdra huba je symbiont, ktorý schopnosti yo zvyšuje. Jej mycélium sa dostane priamo do nervovej sústavy a pomáha neurónom spracovať sústredenosť na manipulované objekty. Vďaka nej sa dajú naučiť aj zložitejšie využitia yo a človek sa stane plnohodnotným <strong>yo užívateľom</strong>.</p><h2>Yo v rodinách</h2><p>Schopnosť sa často dedí v rodoch a v rodine sa odovzdávajú aj pomôcky, napríklad <strong>yo palica</strong>, ktorá sa v rodine Džerafeja Muna traduje po generácie.</p>"
     },
     {
       "id": "povod",
@@ -483,19 +485,22 @@ const DEFAULT={
       "id": "mudra-huba",
       "title": "Múdra huba",
       "pub": true,
-      "html": "<p>Symbiotická huba, ktorá dodáva svojmu hostiteľovi nadpriemerné schopnosti sústredenia a zvyšuje mu schopnosť používať orgorit, teda silu <strong>yo</strong>.</p><h2>Ako zvyšuje sústredenie</h2><p>Múdra huba komunikuje s telom tak, že svoje mycélium prevedie cez stred neurónov, čím sa dostane priamo do nervovej sústavy a môže s ňou komunikovať.</p><h2>Sken mysle</h2><p>Sken slúži na uloženie myšlienok a ich následné učenie a využitie. Používajú sa pri ňom syntetické žilky inšpirované múdrou hubou.</p><ul><li>Na začiatku operácie sa centrálna časť nervovej sústavy oskenuje, aby sa vedelo, kade snímať.</li><li>Žilka sa do ľudských nervov dostane pomocou určitého zariadenia.</li></ul><h2>Zariadenie na zavedenie žilky</h2><ul><li>hadička pre vodivú tekutinu</li><li>hrot s dierkou pre túto tekutinu</li><li>lanká pre ovládanie smeru hrotu</li><li>robot ovládajúci lanká</li></ul><h2>Fungovanie</h2><p>Robot ovláda lankami smer a pohyb hrotu, ktorý po svojej ceste zanecháva vodivú tekutinu. Po osadení tekutiny robot začne prijímať impulzy vytvorené telom a získava informácie cez vopred oskenovanú cestu.</p><h2>Zapisovanie do mozgu</h2><p>Žilky sa osadia do skenom určených ciest a touto synteticky vytvorenou cestou sa pošlú slabé impulzy, ktoré spustia spájanie neurónov. Všetky informácie sa následne uložia do multimediálnej karty.</p>"
+      "html": "<p>Symbiotická huba, ktorá dodáva svojmu hostiteľovi nadpriemerné schopnosti sústredenia a zvyšuje mu schopnosť používať orgorit, teda silu <strong>yo</strong>.</p><h2>Ako zvyšuje sústredenie</h2><p>Múdra huba komunikuje s telom tak, že svoje mycélium prevedie cez stred neurónov, čím sa dostane priamo do nervovej sústavy a môže s ňou komunikovať.</p><h2>Sken mysle</h2><p>Sken slúži na uloženie myšlienok a ich následné učenie a využitie. Používajú sa pri ňom syntetické žilky inšpirované múdrou hubou.</p><ul><li>Na začiatku operácie sa centrálna časť nervovej sústavy oskenuje, aby sa vedelo, kade snímať.</li><li>Žilka sa do ľudských nervov dostane pomocou určitého zariadenia.</li></ul><h2>Zariadenie na zavedenie žilky</h2><ul><li>hadička pre vodivú tekutinu</li><li>hrot s dierkou pre túto tekutinu</li><li>lanká pre ovládanie smeru hrotu</li><li>robot ovládajúci lanká</li></ul><h2>Fungovanie</h2><p>Robot ovláda lankami smer a pohyb hrotu, ktorý po svojej ceste zanecháva vodivú tekutinu. Po osadení tekutiny robot začne prijímať impulzy vytvorené telom a získava informácie cez vopred oskenovanú cestu.</p><h2>Zapisovanie do mozgu</h2><p>Žilky sa osadia do skenom určených ciest a touto synteticky vytvorenou cestou sa pošlú slabé impulzy, ktoré spustia spájanie neurónov. Všetky informácie sa následne uložia do multimediálnej karty.</p>",
+      "parent": "technologie"
     },
     {
       "id": "multimedialna-karta",
       "title": "Multimediálna TCG karta",
       "pub": true,
-      "html": "<p>Karta veľkosti TCG kartičky, ktorá je schopná pojať veľké množstvo informácií.</p><h2>Na čo sa používa</h2><ul><li>uchovávanie informácií o určitom objekte pre decentralizovaný systém vlastníctva</li><li>informácie o určitom skene skillu</li><li>ukladanie rôznych médií</li><li>uloženie celého skenu ľudského mozgu a vedomia</li></ul><h2>Veľkosti</h2><p>Karta existuje vo viacerých veľkostiach podľa požadovaného množstva úložného priestoru.</p>"
+      "html": "<p>Karta veľkosti TCG kartičky, ktorá je schopná pojať veľké množstvo informácií.</p><h2>Na čo sa používa</h2><ul><li>uchovávanie informácií o určitom objekte pre decentralizovaný systém vlastníctva</li><li>informácie o určitom skene skillu</li><li>ukladanie rôznych médií</li><li>uloženie celého skenu ľudského mozgu a vedomia</li></ul><h2>Veľkosti</h2><p>Karta existuje vo viacerých veľkostiach podľa požadovaného množstva úložného priestoru.</p>",
+      "parent": "technologie"
     },
     {
       "id": "vesmirne-lode",
       "title": "Vesmírne lode",
       "pub": true,
-      "html": "<p>Lode sa delia na <strong>súkromné</strong> a <strong>štátne</strong>. Súkromné musia byť vopred vyrobené podľa určitých noriem a pravidiel, kým štátne sa nijako neobmedzujú, kvôli možnej výrobe silných zbraní.</p><h2>Súkromné</h2><ul><li><strong>Veľké:</strong> veľká loď prístupná verejnosti, slúži prevažne ako domov, na diaľkové cestovanie a podobne.</li><li><strong>Veľké cargo:</strong> veľká vesmírna loď prirovnateľná k tankeru.</li><li><strong>Malé cargo:</strong> zmenšená, lacnejšia verzia veľkého carga s inou konštrukciou uchytenia cargo častí.</li><li><strong>Osobné malé cargo:</strong> vesmírna loď prirovnateľná k dodávke, slúži na osobné účely.</li><li><strong>Osobné:</strong> malá vesmírna loď, často taká, ktorá nie je stavaná na let do kozmu, alebo môže ísť v obmedzenom režime, čo je veľmi zriedkavé. Väčšinou sa používa na krátke vzdialenosti.</li></ul><h2>Štátne</h2><p><strong>Obchodné</strong> sú všetky štátne vesmírne lode stavané na mierumilovné účely.</p><h2>Vojnová technika</h2><ul><li><strong>Vlajkové lode:</strong> veľké lode, ktoré nesú tie ostatné a zároveň slúžia ako transport pre veliteľov a stratégov.</li><li><strong>Bombardéry:</strong> malé alebo stredné lode, ktoré nosia buď zhadzovateľnú, časovanú alebo ovládanú nálož, alebo iné zariadenia.</li><li><strong>Nosiče dronov:</strong> druh stíhacej techniky, ktorá nesie so sebou letku dronov a je pre ne centrálnym uzlom komunikácie.</li><li><strong>Stíhače:</strong> najmenší druh z tohto zoznamu, skonštruovaný len pre jedného pilota a vybavený len malými paľnými zbraňami. Dá sa naň upevniť aj iná väčšia technika podľa určenej hmotnosti.</li></ul>"
+      "html": "<p>Lode sa delia na <strong>súkromné</strong> a <strong>štátne</strong>. Súkromné musia byť vopred vyrobené podľa určitých noriem a pravidiel, kým štátne sa nijako neobmedzujú, kvôli možnej výrobe silných zbraní.</p><h2>Súkromné</h2><ul><li><strong>Veľké:</strong> veľká loď prístupná verejnosti, slúži prevažne ako domov, na diaľkové cestovanie a podobne.</li><li><strong>Veľké cargo:</strong> veľká vesmírna loď prirovnateľná k tankeru.</li><li><strong>Malé cargo:</strong> zmenšená, lacnejšia verzia veľkého carga s inou konštrukciou uchytenia cargo častí.</li><li><strong>Osobné malé cargo:</strong> vesmírna loď prirovnateľná k dodávke, slúži na osobné účely.</li><li><strong>Osobné:</strong> malá vesmírna loď, často taká, ktorá nie je stavaná na let do kozmu, alebo môže ísť v obmedzenom režime, čo je veľmi zriedkavé. Väčšinou sa používa na krátke vzdialenosti.</li></ul><h2>Štátne</h2><p><strong>Obchodné</strong> sú všetky štátne vesmírne lode stavané na mierumilovné účely.</p><h2>Vojnová technika</h2><ul><li><strong>Vlajkové lode:</strong> veľké lode, ktoré nesú tie ostatné a zároveň slúžia ako transport pre veliteľov a stratégov.</li><li><strong>Bombardéry:</strong> malé alebo stredné lode, ktoré nosia buď zhadzovateľnú, časovanú alebo ovládanú nálož, alebo iné zariadenia.</li><li><strong>Nosiče dronov:</strong> druh stíhacej techniky, ktorá nesie so sebou letku dronov a je pre ne centrálnym uzlom komunikácie.</li><li><strong>Stíhače:</strong> najmenší druh z tohto zoznamu, skonštruovaný len pre jedného pilota a vybavený len malými paľnými zbraňami. Dá sa naň upevniť aj iná väčšia technika podľa určenej hmotnosti.</li></ul>",
+      "parent": "technologie"
     },
     {
       "id": "planety",
@@ -513,13 +518,14 @@ const DEFAULT={
       "id": "staty",
       "title": "Štáty",
       "pub": true,
-      "html": "<h2>Džudžunská federácia</h2><p>Národ z jednej planéty, ktorého kultúra je zameraná na prepojenie sveta technológií a sveta prírody, pričom všetko spolu súvisí. Funguje ako konštitučná demokracia, má veľmi dobré podmienky pre podnikateľov a kultúrou sa podobá skôr na čínsku, alebo skôr japonskú.</p><h2>Garácka republika</h2><p>Národ, ktorého celá kultúra a ideológia je zameraná na technológie, udržateľnosť a úplne sci-fi atmosféru. Kultúra je takmer európska, ale podnikateľské podmienky nie sú veľmi dobré, lebo trh ovládajú veľkí giganti podobajúci sa monopolu.</p><h2>________ obchodná federácia</h2><p>Národ založený na obchode, medziplanetárnom prevoze a pustovníkoch. Všetci sú rozptýlení po galaxii, ale ide o jeden národ s veľmi dobrými podmienkami pre obchod. Nachádza sa v ňom najviac dôveryhodných bánk a veľa sa sústreďuje na svoj finančný stav.</p>"
+      "html": "<h2>Džudžunská federácia</h2><p>Národ z jednej planéty, ktorého kultúra je zameraná na prepojenie sveta technológií a sveta prírody, pričom všetko spolu súvisí. Funguje ako konštitučná demokracia, má veľmi dobré podmienky pre podnikateľov a kultúrou sa podobá skôr na čínsku, alebo skôr japonskú.</p><h2>Garácka republika</h2><p>Národ, ktorého celá kultúra a ideológia je zameraná na technológie, udržateľnosť a úplne sci-fi atmosféru. Kultúra je takmer európska, ale podnikateľské podmienky nie sú veľmi dobré, lebo trh ovládajú veľkí giganti podobajúci sa monopolu.</p><h2>Midiónska obchodná federácia</h2><p>Národ založený na obchode, medziplanetárnom prevoze a pustovníkoch. Všetci sú rozptýlení po galaxii, ale ide o jeden národ s veľmi dobrými podmienkami pre obchod. Nachádza sa v ňom najviac dôveryhodných bánk a veľa sa sústreďuje na svoj finančný stav.</p>"
     },
     {
       "id": "historia",
       "title": "História multi-toolov",
       "pub": true,
-      "html": "<p>História multi-toolov a modulárnych mobilných PC:</p><ul><li>Na počiatku, ako u nás, boli len tlačidlové mobily.</li><li>Neskôr prišli dotykové mobily, ale operačnému systému tohto druhu vládla iba jedna firma.</li><li>Potom prišiel multi-tool, ktorý bol open source a podporoval jednoduchý operačný systém.</li><li>Neskôr sa objavil modulárny open source počítač, ktorý sa zmestil do vrecka a mal milión využití.</li><li>Spoločnosť pochopila, že ak chce zvýšiť jeho výkon, potrebuje zaistiť menšie množstvo vstupov, a tak bola dotyková obrazovka nahradená intuitívnymi tlačidlami.</li><li>Neskôr sa zvýšili výkony čipov a došlo ku kombinácii dotykovej obrazovky a tlačidiel.</li></ul>"
+      "html": "<p>História multi-toolov a modulárnych mobilných PC:</p><ul><li>Na počiatku, ako u nás, boli len tlačidlové mobily.</li><li>Neskôr prišli dotykové mobily, ale operačnému systému tohto druhu vládla iba jedna firma.</li><li>Potom prišiel multi-tool, ktorý bol open source a podporoval jednoduchý operačný systém.</li><li>Neskôr sa objavil modulárny open source počítač, ktorý sa zmestil do vrecka a mal milión využití.</li><li>Spoločnosť pochopila, že ak chce zvýšiť jeho výkon, potrebuje zaistiť menšie množstvo vstupov, a tak bola dotyková obrazovka nahradená intuitívnymi tlačidlami.</li><li>Neskôr sa zvýšili výkony čipov a došlo ku kombinácii dotykovej obrazovky a tlačidiel.</li></ul>",
+      "parent": "technologie"
     },
     {
       "id": "ucet",
@@ -538,7 +544,7 @@ const DEFAULT={
   ]
 };
 const PRISTINE=JSON.stringify(DEFAULT);
-let visMeta=null, storyData=null, lockedList=[], orderList=[], deletedIds=[], pubData=null, data=JSON.parse(PRISTINE), pubSource='vstavaná kópia (content.json sa nenašiel)', token=null, admin=false, dirty=false, privOK=false;
+let closedF=new Set(), visMeta=null, storyData=null, lockedList=[], orderList=[], deletedIds=[], pubData=null, data=JSON.parse(PRISTINE), pubSource='vstavaná kópia (content.json sa nenašiel)', token=null, admin=false, dirty=false, privOK=false;
 try{token=sessionStorage.getItem('sereon_token')}catch(e){}
 
 const $=s=>document.querySelector(s);
@@ -592,12 +598,13 @@ function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';cl
 /* what the current viewer may see */
 const pageVisible=p=>!!p.pub;
 const regHidden=id=>!!(visMeta&&visMeta.some(m=>m.id===id&&!m.pub));
-const vis=()=>admin?data.pages:data.pages.filter(p=>pageVisible(p)&&!regHidden(p.id));
+function regAnc(m){ let g=0,pid=m.parent; while(pid&&g++<8){ const q=(visMeta||[]).find(x=>x.id===pid); if(!q) return false; if(!q.pub) return true; pid=q.parent } return false }
+const vis=()=>admin?data.pages:data.pages.filter(p=>pageVisible(p)&&!regHidden(p.id)&&!regAnc(p));
 const curId=()=>decodeURIComponent(location.hash.replace(/^#\/?/,''));
 const curPage=()=>{const v=vis(); return v.find(p=>p.id===curId())||v[0]||null};
 function publicData(){
   return {siteTitle:data.siteTitle,tagline:data.tagline,
-    pages:data.pages.filter(pageVisible).map(p=>Object.assign({id:p.id,title:p.title,pub:true,html:clean(p.html)},p.special?{special:p.special}:{}))};
+    pages:data.pages.filter(pageVisible).map(p=>Object.assign({id:p.id,title:p.title,pub:true,html:clean(p.html)},p.special?{special:p.special}:{},p.parent?{parent:p.parent}:{}))};
 }
 
 /* drawing */
@@ -612,15 +619,20 @@ function storyHtml(){
 }
 function menuHtml(v,cp){
   let items=v.map(p=>({p}));
-  if(!admin&&visMeta){ const byId=new Map(v.map(p=>[p.id,p])); items=[]; visMeta.forEach(m=>{ if(m.pub){ if(byId.has(m.id)){items.push({p:byId.get(m.id)});byId.delete(m.id)} } else items.push({l:m}) }); byId.forEach(p=>items.push({p})) }
+  if(!admin&&visMeta){ const byId=new Map(v.map(p=>[p.id,p])); items=[]; visMeta.forEach(m=>{ if(m.pub&&!regAnc(m)){ if(byId.has(m.id)){items.push({p:byId.get(m.id)});byId.delete(m.id)} } else { byId.delete(m.id); items.push({l:m}) } }); byId.forEach(p=>items.push({p})) }
   else if(!admin){ const ids=new Set(v.map(p=>p.id));
     lockedList.filter(l=>l&&l.id&&!ids.has(l.id)).slice().sort((a,b)=>(a.pos||0)-(b.pos||0)).forEach(l=>items.splice(Math.min(l.pos||0,items.length),0,{l})) }
   if(!admin&&!visMeta&&orderList.length){ const ix=id=>{const k=orderList.indexOf(id);return k<0?1e6:k}; items.sort((a,b)=>ix((a.p||a.l).id)-ix((b.p||b.l).id)) }
   if(!items.length) return '<a>Zatiaľ nič</a>';
-  return items.map(it=>it.l?`<span class="lockitem" role="link" aria-disabled="true" title="Zatiaľ zamknuté">🔒 ${esc(it.l.title||'')} <small>zamknuté</small></span>`
-    :`<a href="#/${encodeURIComponent(it.p.id)}" class="${cp&&it.p.id===cp.id?'on':''}">${esc(it.p.title)}${admin&&!pageVisible(it.p)?'<span class="lk">🔒 skryté</span>':''}</a>`).join('');
+  const idOf=it=>(it.p||it.l).id, parOf=it=>(it.p||it.l).parent, ids=new Set(items.map(idOf)), kids={};
+  items.forEach(it=>{ const pp=parOf(it); const k=(pp&&ids.has(pp)&&pp!==idOf(it))?pp:''; (kids[k]=kids[k]||[]).push(it) });
+  const rows=[], seen=new Set();
+  (function walk(k,d){ (kids[k]||[]).forEach(it=>{ const id=idOf(it); if(seen.has(id)) return; seen.add(id); const has=!!kids[id]; rows.push({it,d,has}); if(has&&!closedF.has(id)&&d<8) walk(id,d+1) }) })('',0);
+  return rows.map(r=>{ const it=r.it,id=idOf(it),ic=r.has?`<b class="fold" data-fold="${esc(id)}">${closedF.has(id)?'▸ 📁':'▾ 📂'}</b>`:'<b class="doc">📄</b>',pad=`style="padding-left:${12+r.d*18}px"`;
+    return it.l?`<span class="lockitem" ${pad} role="link" aria-disabled="true" title="Zatiaľ zamknuté">${ic} 🔒 ${esc(it.l.title||'')} <small>zamknuté</small></span>`
+    :`<a ${pad} href="#/${encodeURIComponent(it.p.id)}" class="${cp&&it.p.id===cp.id?'on':''}">${ic} ${esc(it.p.title)}${admin&&!pageVisible(it.p)?'<span class="lk">🔒 skryté</span>':''}</a>` }).join('');
 }
-function visibilityData(){ return {version:2,pages:data.pages.map(p=>Object.assign({id:p.id,title:p.title,pub:!!p.pub},p.special?{special:p.special}:{})),order:data.pages.map(p=>p.id),deleted:deletedIds,hidden:data.pages.map((p,i)=>({id:p.id,title:p.title,pos:i,vis:pageVisible(p)})).filter(x=>!x.vis).map(x=>({id:x.id,title:x.title,pos:x.pos}))} }
+function visibilityData(){ return {version:2,pages:data.pages.map(p=>Object.assign({id:p.id,title:p.title,pub:!!p.pub},p.special?{special:p.special}:{},p.parent?{parent:p.parent}:{})),order:data.pages.map(p=>p.id),deleted:deletedIds,hidden:data.pages.map((p,i)=>({id:p.id,title:p.title,pos:i,vis:pageVisible(p)})).filter(x=>!x.vis).map(x=>({id:x.id,title:x.title,pos:x.pos}))} }
 function drawMenu(){
   const cp=curPage(), v=vis();
   $('#menu').innerHTML=menuHtml(v,cp);
@@ -630,6 +642,8 @@ function drawMenu(){
 }
 function updatePageBtn(){
   const p=curPage(); const b=$('#togPage'); if(!b) return;
+  const sel=$('#parentSel'); if(sel){ const isDesc=(x,pid)=>{ let g=0; while(x&&g++<10){ if(x.parent===pid) return true; x=data.pages.find(y=>y.id===x.parent) } return false };
+    sel.innerHTML=p?'<option value="">Priečinok: hlavná úroveň</option>'+data.pages.filter(x=>x!==p&&!isDesc(x,p.id)).map(x=>`<option value="${esc(x.id)}"${p.parent===x.id?' selected':''}>Priečinok: ${esc(x.title)}</option>`).join(''):'' }
   b.textContent=p?('Podstránka: '+(p.pub?'viditeľná (skryť)':'skrytá (zverejniť)')):'Podstránka: –';
 }
 function drawView(){
@@ -720,7 +734,7 @@ $('#tabGithub').onclick=()=>showComm('g');
 /* menu */
 $('#menuBtn').onclick=e=>{e.stopPropagation();const o=$('#menu').classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',o)};
 document.addEventListener('click',e=>{if(!e.target.closest('#menuWrap'))$('#menu').classList.remove('open')});
-$('#menu').addEventListener('click',()=>$('#menu').classList.remove('open'));
+$('#menu').addEventListener('click',e=>{ const f=e.target.closest('[data-fold]'); if(f){ e.preventDefault(); const id=f.dataset.fold; closedF.has(id)?closedF.delete(id):closedF.add(id); drawMenu(); return } $('#menu').classList.remove('open') });
 window.addEventListener('hashchange',drawView);
 
 /* GitHub helpers */
@@ -764,7 +778,7 @@ function reconcile(full){
   const out=pd.pages.map(p=>({...p,pub:true}));
   if(full&&full.pages) full.pages.forEach(p=>{ if(!ids.has(p.id)) out.push({...p,pub:false}) });
   const ord=visMeta?visMeta.map(m=>m.id):(orderList.length?orderList:((full&&full.pages)||[]).map(p=>p.id));
-  out.forEach(p=>{const m=visMeta&&visMeta.find(x=>x.id===p.id); if(m&&m.special&&!p.special) p.special=m.special});
+  out.forEach(p=>{const m=visMeta&&visMeta.find(x=>x.id===p.id); if(m&&m.special&&!p.special) p.special=m.special; if(m&&m.parent&&!p.parent) p.parent=m.parent});
   if(ord.length){ const ix=id=>{const k=ord.indexOf(id);return k<0?1e6:k}; out.sort((a,b)=>ix(a.id)-ix(b.id)) }
   return {siteTitle:pd.siteTitle||(full&&full.siteTitle)||'Sereon',tagline:(pd.tagline!=null?pd.tagline:(full&&full.tagline))||'',pages:out};
 }
@@ -818,14 +832,14 @@ $('#addPage').onclick=()=>{
   markDirty(); location.hash='#/'+id; drawView();
   setTimeout(()=>{const t=$('#vTitle'); if(t){t.focus(); getSelection().selectAllChildren(t)}},50);
 };
-function move(d){ const p=curPage(); if(!p) return; const i=data.pages.indexOf(p), j=i+d; if(j<0||j>=data.pages.length) return;
+function move(d){ const p=curPage(); if(!p) return; const sib=data.pages.filter(x=>(x.parent||'')===(p.parent||'')), k=sib.indexOf(p)+d; if(k<0||k>=sib.length) return; const i=data.pages.indexOf(p), j=data.pages.indexOf(sib[k]);
   [data.pages[i],data.pages[j]]=[data.pages[j],data.pages[i]]; markDirty(); drawMenu(); toast('Poradie v menu zmenené') }
 $('#up').onclick=()=>move(-1); $('#down').onclick=()=>move(1);
 $('#delPage').onclick=()=>{
   const p=curPage(); if(!p) return;
   if(data.pages.length<2) return toast('Musí zostať aspoň jedna stránka.');
   if(!confirm('Naozaj zmazať stránku „'+p.title+'“?')) return;
-  data.pages.splice(data.pages.indexOf(p),1); deletedIds=deletedIds.filter(x=>x!==p.id).concat(p.id); markDirty(); location.hash='#/'+data.pages[0].id; drawView();
+  data.pages.forEach(x=>{ if(x.parent===p.id){ if(p.parent) x.parent=p.parent; else delete x.parent } }); data.pages.splice(data.pages.indexOf(p),1); deletedIds=deletedIds.filter(x=>x!==p.id).concat(p.id); markDirty(); location.hash='#/'+data.pages[0].id; drawView();
 };
 $('#discard').onclick=async()=>{
   if(!confirm('Zahodiť všetky neuložené zmeny a načítať naposledy uloženú verziu?')) return;
@@ -858,6 +872,8 @@ $('#impFile').onchange=e=>{
 };
 $('#dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='sereon-zaloha.json';a.click()};
 
+$('#parentSel').onchange=e=>{ const p=curPage(); if(!p) return; if(e.target.value) p.parent=e.target.value; else delete p.parent; markDirty(); drawMenu(); toast('Podstránka presunutá') };
+$('#addChild').onclick=()=>{ const par=curPage(); if(!par) return; const id='strana-'+uid(); data.pages.push({id,title:'Nová podstránka',pub:false,parent:par.id,html:'<p>Sem napíš text.</p>'}); markDirty(); location.hash='#/'+id; drawView(); setTimeout(()=>{const t=$('#vTitle'); if(t){t.focus(); getSelection().selectAllChildren(t)}},50) };
 /* save and publish */
 let saving=false;
 $('#publish').onclick=async()=>{
