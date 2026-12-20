@@ -19,62 +19,62 @@
     {
       "id": "povod",
       "title": "Pôvod sveta",
-      "pub": true
+      "pub": false
     },
     {
       "id": "technologie",
       "title": "Technológie",
-      "pub": true
+      "pub": false
     },
     {
       "id": "mudra-huba",
       "title": "Múdra huba",
-      "pub": true,
+      "pub": false,
       "parent": "technologie"
     },
     {
       "id": "multimedialna-karta",
       "title": "Multimediálna TCG karta",
-      "pub": true,
+      "pub": false,
       "parent": "technologie"
     },
     {
       "id": "vesmirne-lode",
       "title": "Vesmírne lode",
-      "pub": true,
+      "pub": false,
       "parent": "technologie"
     },
     {
       "id": "planety",
       "title": "Planéty",
-      "pub": true
+      "pub": false
     },
     {
       "id": "postavy",
       "title": "Postavy",
-      "pub": true
+      "pub": false
     },
     {
       "id": "staty",
       "title": "Štáty",
-      "pub": true
+      "pub": false
     },
     {
       "id": "historia",
       "title": "História multi-toolov",
-      "pub": true,
+      "pub": false,
       "parent": "technologie"
     },
     {
       "id": "ucet",
       "title": "Účet v Sereone",
-      "pub": true,
+      "pub": false,
       "special": "account"
     },
     {
       "id": "pribeh",
       "title": "Príbeh (rozpracovaný)",
-      "pub": true,
+      "pub": false,
       "special": "story"
     }
   ],
@@ -95,5 +95,61 @@
     "pribeh"
   ],
   "deleted": [],
-  "hidden": []
+  "hidden": [
+    {
+      "id": "povod",
+      "title": "Pôvod sveta",
+      "pos": 3
+    },
+    {
+      "id": "technologie",
+      "title": "Technológie",
+      "pos": 4
+    },
+    {
+      "id": "mudra-huba",
+      "title": "Múdra huba",
+      "pos": 5
+    },
+    {
+      "id": "multimedialna-karta",
+      "title": "Multimediálna TCG karta",
+      "pos": 6
+    },
+    {
+      "id": "vesmirne-lode",
+      "title": "Vesmírne lode",
+      "pos": 7
+    },
+    {
+      "id": "planety",
+      "title": "Planéty",
+      "pos": 8
+    },
+    {
+      "id": "postavy",
+      "title": "Postavy",
+      "pos": 9
+    },
+    {
+      "id": "staty",
+      "title": "Štáty",
+      "pos": 10
+    },
+    {
+      "id": "historia",
+      "title": "História multi-toolov",
+      "pos": 11
+    },
+    {
+      "id": "ucet",
+      "title": "Účet v Sereone",
+      "pos": 12
+    },
+    {
+      "id": "pribeh",
+      "title": "Príbeh (rozpracovaný)",
+      "pos": 13
+    }
+  ]
 }
