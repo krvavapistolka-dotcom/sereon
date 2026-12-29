@@ -74,7 +74,7 @@
     {
       "id": "pribeh",
       "title": "Príbeh (rozpracovaný)",
-      "pub": false,
+      "pub": true,
       "special": "story"
     }
   ],
@@ -145,11 +145,6 @@
       "id": "ucet",
       "title": "Účet v Sereone",
       "pos": 12
-    },
-    {
-      "id": "pribeh",
-      "title": "Príbeh (rozpracovaný)",
-      "pos": 13
     }
   ]
 }
